@@ -103,9 +103,9 @@ button { font: inherit; cursor: pointer; }
 .card-img-wrap { position: relative; display: block; }
 .card img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; background: var(--grey); }
 .badge {
-  position: absolute; top: 10px; left: 10px;
-  font-size: 0.7rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase;
-  padding: 4px 9px; border-radius: 20px; color: var(--white); background: var(--black);
+  position: absolute; top: 8px; left: 8px;
+  font-size: 0.58rem; font-weight: 800; letter-spacing: .5px; text-transform: uppercase;
+  padding: 2px 7px; border-radius: 20px; color: var(--white); background: var(--black);
 }
 .badge-sale { background: var(--accent); }
 .card-body { display: block; padding: 12px; }
