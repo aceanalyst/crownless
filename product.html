@@ -246,7 +246,6 @@
         '<div class="product-info">' +
           '<div class="name-row"><h1>' + product.name + '</h1><button class="wish-btn" id="wishBtn" type="button" aria-label="Save to favorites">♡</button></div>' +
           '<div class="price' + (product.oldPrice ? " sale" : "") + '">' + formatPrice(product.price) + old + offTag + "</div>" +
-          '<div class="pay-line">We confirm your order, then you pay</div>' +
           '<span class="field-label">Colour: <span class="sel-name" id="colourName"></span></span><div class="option-row" id="colourRow">' +
             product.colours.map(function (c, ci) { return '<button class="option-btn colour-swatch" data-colour="' + c + '" title="' + c + '" style="background:' + swatchFor(c, ci) + '">' + c + "</button>"; }).join("") +
           "</div>" +
