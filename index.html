@@ -36,7 +36,7 @@
 <nav class="top-tabs">
   <button type="button" class="top-tab" data-filter-btn="men" data-tab="men">Men</button>
   <button type="button" class="top-tab" data-filter-btn="women" data-tab="women">Women</button>
-  <button type="button" class="top-tab" data-soon="Sports">Sports <span class="sale-badge">New</span></button>
+  <button type="button" class="top-tab soon-tab" data-soon="Sports"><span class="sale-badge">New</span><span>Sports</span></button>
   <button type="button" class="top-tab" data-soon="Kids">Kids</button>
   <a class="top-tab sale-tab" href="#sale">Sale <span class="sale-badge">-40%</span></a>
 </nav>
@@ -587,5 +587,9 @@ a.drop-strip { text-decoration:none; }
     });
   })();
 </script>
+<style>
+.soon-tab { flex-direction: column; gap: 2px; justify-content: center; }
+.soon-tab .sale-badge { font-size: .55rem; padding: 1px 6px; }
+</style>
 </body>
 </html>
