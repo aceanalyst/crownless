@@ -36,6 +36,8 @@
 <nav class="top-tabs">
   <button type="button" class="top-tab" data-filter-btn="men" data-tab="men">Men</button>
   <button type="button" class="top-tab" data-filter-btn="women" data-tab="women">Women</button>
+  <button type="button" class="top-tab" data-soon="Sports">Sports <span class="sale-badge">New</span></button>
+  <button type="button" class="top-tab" data-soon="Kids">Kids</button>
   <a class="top-tab sale-tab" href="#sale">Sale <span class="sale-badge">-40%</span></a>
 </nav>
 
@@ -177,6 +179,15 @@ a.drop-strip { text-decoration:none; }
 
 <main class="wrap">
 
+
+  <section class="section" id="soonPanel" hidden>
+    <div class="soon-box">
+      <span class="soon-tag">Coming Soon</span>
+      <h2 id="soonTitle">Sports</h2>
+      <p id="soonText"></p>
+      <button type="button" class="soon-btn" id="soonBack">Shop New In</button>
+    </div>
+  </section>
   <section class="section" id="shop">
     <div class="gender-pills"><button type="button" data-filter-btn="men">Men</button><button type="button" data-filter-btn="women">Women</button></div>
     <div class="grid" id="shopGrid"></div>
@@ -528,6 +539,52 @@ a.drop-strip { text-decoration:none; }
         return p ? productCardHTML(p) : "";
       }).join("");
     }
+  })();
+</script>
+<style>
+.top-tab { font-size: .85rem; padding: 8px 7px 10px; }
+.soon-box { text-align: center; padding: 34px 18px 10px; }
+.soon-tag { background: #b02a21; color: #fff; font-size: .65rem; font-weight: 800; padding: 4px 10px; border-radius: 999px; letter-spacing: 1px; text-transform: uppercase; }
+.soon-box h2 { font-size: clamp(26px, 7vw, 38px); font-weight: 800; text-transform: uppercase; margin: 14px 0 8px; }
+.soon-box p { color: #555; max-width: 420px; margin: 0 auto; }
+.soon-btn { margin-top: 18px; background: #111; color: #fff; border: none; font: inherit; font-weight: 800; text-transform: uppercase; letter-spacing: .5px; padding: 13px 30px; border-radius: 999px; cursor: pointer; }
+</style>
+<script>
+  // Sports + Kids tabs (owner request, 2026-11-30): no stock yet, so they
+  // open a Coming Soon panel instead of an empty shop.
+  (function () {
+    var panel = document.getElementById("soonPanel");
+    var title = document.getElementById("soonTitle");
+    var text = document.getElementById("soonText");
+    var copy = {
+      "Sports": "Fresh sports pieces are on the way — gym and street styles. Meanwhile, shop the latest drops.",
+      "Kids": "Styles for the little royals are on the way. Meanwhile, shop the latest drops."
+    };
+    function hideSoon() {
+      if (panel) panel.hidden = true;
+      document.querySelectorAll("[data-soon]").forEach(function (t) { t.classList.remove("selected"); });
+    }
+    document.querySelectorAll("[data-soon]").forEach(function (t) {
+      t.addEventListener("click", function () {
+        var name = t.getAttribute("data-soon");
+        document.querySelectorAll(".top-tab").forEach(function (x) { x.classList.remove("selected"); });
+        t.classList.add("selected");
+        if (title) title.textContent = name;
+        if (text) text.textContent = copy[name] || "";
+        if (panel) {
+          panel.hidden = false;
+          panel.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+    });
+    document.querySelectorAll("[data-filter-btn]").forEach(function (b) {
+      b.addEventListener("click", hideSoon);
+    });
+    var back = document.getElementById("soonBack");
+    if (back) back.addEventListener("click", function () {
+      hideSoon();
+      document.getElementById("shop").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
   })();
 </script>
 </body>
