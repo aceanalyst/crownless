@@ -156,21 +156,6 @@ a.drop-strip { text-decoration:none; }
 </section>
 
 
-<div class="cat-row-wrap">
-  <h2>Shop by Category</h2>
-  <div class="cat-row">
-    <button type="button" class="cat-chip" data-chip-q="joggers"><img data-chip-img="m7" alt="Joggers"><span>Joggers</span></button>
-    <button type="button" class="cat-chip" data-chip-q="jeans"><img data-chip-img="m32" alt="Jeans"><span>Jeans</span></button>
-    <button type="button" class="cat-chip" data-chip-q="graphic tee"><img data-chip-img="m14" alt="Graphic Tees"><span>Graphic Tees</span></button>
-    <button type="button" class="cat-chip" data-chip-q="collar"><img data-chip-img="m25" alt="Collar Tees"><span>Collar Tees</span></button>
-    <button type="button" class="cat-chip" data-chip-q="jalabiya"><img data-chip-img="m38" alt="Jalabiya"><span>Jalabiya</span></button>
-    <button type="button" class="cat-chip" data-chip-q="set"><img data-chip-img="m58" alt="Sets"><span>Sets</span></button>
-    <button type="button" class="cat-chip" data-chip-q="dress" data-chip-gender="women"><img data-chip-img="w13" alt="Dresses"><span>Dresses</span></button>
-    <button type="button" class="cat-chip" data-chip-q="hat"><img data-chip-img="m49" alt="Hats"><span>Hats</span></button>
-    <a class="cat-chip" href="shoes.html"><img data-chip-img="s1" alt="Shoes"><span>Shoes</span></a>
-  </div>
-</div>
-
 <a class="drop-strip" href="#sale">
   <span class="big">30–40% Off Everything</span>
   <span class="go">SHOP NOW</span>
@@ -680,16 +665,6 @@ a.drop-strip { text-decoration:none; }
 .hero-photo .hero-overlay .kicker { background: #b02a21; padding: 5px 12px; border-radius: 999px; align-self: flex-start; }
 .hero-photo .hero-overlay h1 { font-size: clamp(2.9rem, 12vw, 5rem); line-height: .98; }
 .hero-photo .hero-overlay .shop-link { background: #fff; color: #111; text-decoration: none; padding: 13px 32px; border-radius: 999px; align-self: flex-start; margin-top: 16px; }
-.cat-row-wrap { max-width: 1100px; margin: 0 auto; padding: 22px 16px 2px; }
-.cat-row-wrap h2 { font-size: clamp(24px, 6vw, 36px); font-weight: 800; text-transform: uppercase; margin: 0 0 14px 2px; }
-.cat-row { display: flex; gap: 12px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; padding: 2px 2px 12px; }
-.cat-row::-webkit-scrollbar { display: none; }
-.cat-chip { position: relative; display: block; text-decoration: none; flex: 0 0 auto; width: 118px; aspect-ratio: 3 / 4; border: none; border-radius: 14px; overflow: hidden; cursor: pointer; padding: 0; font: inherit; background: #f3f3f3; box-shadow: 0 4px 14px rgba(0, 0, 0, .14); scroll-snap-align: start; text-align: left; }
-.cat-chip img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
-.cat-chip::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 58%; background: linear-gradient(to top, rgba(0, 0, 0, .72), rgba(0, 0, 0, 0)); pointer-events: none; }
-.cat-chip span { position: absolute; left: 10px; right: 8px; bottom: 9px; z-index: 1; font-size: .86rem; font-weight: 800; color: #fff; line-height: 1.15; text-shadow: 0 1px 3px rgba(0, 0, 0, .35); }
-.cat-chip span::after { content: " ›"; opacity: .85; }
-@media (min-width: 700px) { .cat-chip { width: 138px; } }
 .rail-sec { max-width: 1100px; margin: 0 auto; padding: 22px 16px 4px; }
 .rail-sec h2 { font-size: clamp(24px, 6vw, 36px); font-weight: 800; text-transform: uppercase; margin: 0 0 14px 2px; display: flex; align-items: center; gap: 10px; }
 .new-tag { background: #b02a21; color: #fff; font-size: .65rem; font-weight: 800; padding: 3px 9px; border-radius: 999px; letter-spacing: 1px; }
@@ -701,27 +676,12 @@ a.drop-strip { text-decoration:none; }
 </style>
 <script>
   // Engaging homepage pieces (owner request, 2026-11-30, Fashion Nova style):
-  // top tabs scroll to the shop, category circles run a shop search, and the
-  // Just Landed rail shows the newest products.
+  // top tabs scroll to the shop, and the Just Landed rail shows the newest
+  // products. (The category cards row was removed 2026-12-02 at the owner's
+  // request, along with its chip handlers.)
   (function () {
     document.querySelectorAll(".top-tab[data-filter-btn]").forEach(function (t) {
       t.addEventListener("click", function () {
-        document.getElementById("shop").scrollIntoView({ behavior: "smooth", block: "start" });
-      });
-    });
-    document.querySelectorAll("[data-chip-img]").forEach(function (img) {
-      var p = findProduct(img.getAttribute("data-chip-img"));
-      if (p) img.src = p.image;
-    });
-    document.querySelectorAll("[data-chip-q]").forEach(function (chip) {
-      chip.addEventListener("click", function () {
-        var g = chip.getAttribute("data-chip-gender");
-        if (g) setFilter(g);
-        var q = chip.getAttribute("data-chip-q");
-        var input = document.getElementById("searchInput");
-        if (input) input.value = q;
-        currentQuery = q;
-        applyShop();
         document.getElementById("shop").scrollIntoView({ behavior: "smooth", block: "start" });
       });
     });
