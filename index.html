@@ -59,6 +59,16 @@
     </div>
   </div>
   <div class="so-body">
+    <div class="so-sec" id="soPhotoSec">
+      <button type="button" class="so-photo-btn" id="soPhotoBtn"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><span>Search by photo</span></button>
+      <input type="file" id="soPhotoInput" accept="image/*" hidden>
+      <p class="so-photo-status" id="soPhotoStatus" hidden></p>
+    </div>
+    <div class="so-sec" id="soPhotoResSec" hidden>
+      <h3 id="soPhotoHead"></h3>
+      <div class="so-grid" id="soPhotoGrid"></div>
+      <p class="so-photo-none" id="soPhotoNone" hidden></p>
+    </div>
     <div class="so-sec" id="soCatsSec" hidden>
       <h3>Categories</h3>
       <div class="so-chips" id="soChips"></div>
@@ -100,6 +110,13 @@
 .so-all { display: block; width: 100%; margin-top: 16px; padding: 13px; background: #111; color: #fff; border: none; border-radius: 999px; font: inherit; font-size: 0.92rem; font-weight: 700; cursor: pointer; }
 .so-none { color: #666; font-size: 0.92rem; margin-top: 22px; }
 .so-none[hidden] { display: none; }
+.so-photo-btn { display: inline-flex; align-items: center; gap: 9px; border: 1.5px solid #111; background: #111; color: #fff; border-radius: 999px; padding: 10px 18px; font: inherit; font-size: 0.9rem; font-weight: 700; cursor: pointer; }
+.so-photo-btn[disabled] { opacity: 0.55; cursor: default; }
+.so-photo-status { color: #555; font-size: 0.9rem; margin: 10px 0 0; }
+.so-photo-status[hidden] { display: none; }
+.so-photo-none { color: #666; font-size: 0.92rem; margin-top: 4px; }
+.so-photo-none[hidden] { display: none; }
+.so-photo-none a { color: #111; font-weight: 700; }
 </style>
 <style>.hero-photo video { width: 100%; height: 68vh; min-height: 400px; object-fit: cover; display: block; }</style>
 <style>
@@ -514,6 +531,142 @@ a.drop-strip { text-decoration:none; }
         document.getElementById("shop").scrollIntoView({ behavior: "smooth", block: "start" });
       }
       if (e.key === "Escape") closeOverlay();
+    });
+  })();
+</script>
+<script>
+  // Photo search (owner request, 2026-12-02): the customer uploads a photo,
+  // /api/photo-search reads it with AI vision and returns a description of
+  // the item, and the overlay scores the live catalogue against it.
+  (function () {
+    var btn = document.getElementById("soPhotoBtn");
+    var fileInput = document.getElementById("soPhotoInput");
+    var statusEl = document.getElementById("soPhotoStatus");
+    var resSec = document.getElementById("soPhotoResSec");
+    var headEl = document.getElementById("soPhotoHead");
+    var gridEl = document.getElementById("soPhotoGrid");
+    var noneEl = document.getElementById("soPhotoNone");
+    var FOOTWEAR = ["boots", "sneakers", "loafers", "slides", "sandals", "mules", "clogs", "dress shoes", "heels"];
+    var TYPE_ALIASES = {
+      "boots": ["boots"], "sneakers": ["sneakers"], "loafers": ["loafers"],
+      "slides": ["slides"], "sandals": ["sandals"], "mules": ["mules"],
+      "clogs": ["clogs"], "dress shoes": ["dress shoes"], "heels": ["heels"],
+      "shirt": ["shirts", "collar tees"], "tee": ["tees"], "polo": ["collar tees"],
+      "joggers": ["joggers"], "jeans": ["jeans"], "jacket": ["jackets"],
+      "2-piece set": ["sets"], "dress": ["dresses"], "hat": ["hat"], "other": []
+    };
+    function esc(t) {
+      return String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+    }
+    function setStatus(msg) {
+      statusEl.hidden = !msg;
+      statusEl.textContent = msg || "";
+    }
+    function showError(msg) {
+      resSec.hidden = true;
+      setStatus(msg);
+    }
+    function scoreProduct(p, det) {
+      var name = (p.name || "").toLowerCase();
+      var cat = (p.category || "").toLowerCase();
+      var hay = (p.name + " " + p.category + " " + (p.details || "") + " " + (p.colours || []).join(" ")).toLowerCase();
+      var score = 0;
+      var aliases = TYPE_ALIASES[det.type] || [];
+      aliases.forEach(function (a) {
+        if (cat === a || cat.indexOf(a) !== -1) score += 50;
+        if (name.indexOf(a.replace(/s$/, "")) !== -1) score += 25;
+      });
+      if (det.gender && det.gender !== "unisex" && p.gender === det.gender) score += 15;
+      (det.colours || []).forEach(function (c) {
+        var cols = (p.colours || []).join(" ").toLowerCase();
+        if (c && (cols.indexOf(c) !== -1 || name.indexOf(c) !== -1)) score += 12;
+      });
+      (det.keywords || []).forEach(function (k) {
+        if (k && hay.indexOf(k) !== -1) score += 8;
+      });
+      return score;
+    }
+    function renderResults(det) {
+      var scored = PRODUCTS.map(function (p) { return { p: p, s: scoreProduct(p, det) }; })
+        .filter(function (x) { return x.s >= 40; })
+        .sort(function (a, b) { return b.s - a.s; })
+        .slice(0, 12);
+      setStatus("");
+      resSec.hidden = false;
+      if (scored.length === 0) {
+        headEl.textContent = det.description || "Photo search";
+        gridEl.innerHTML = "";
+        var foot = FOOTWEAR.indexOf(det.type) !== -1;
+        noneEl.innerHTML = "No close match in the store yet. " + (foot
+          ? '<a href="shoes.html">Browse all shoes</a>'
+          : '<a href="#shop" id="soPhotoShopLink">Browse the shop</a>');
+        noneEl.hidden = false;
+        var link = document.getElementById("soPhotoShopLink");
+        if (link) link.addEventListener("click", function () { document.getElementById("soBack").click(); });
+        return;
+      }
+      noneEl.hidden = true;
+      headEl.textContent = det.description ? (det.description + " — closest matches:") : "Closest matches:";
+      gridEl.innerHTML = scored.map(function (x) {
+        var p = x.p;
+        return '<a class="so-card" href="product.html?id=' + p.id + '"><img src="' + p.image + '" alt=""><span class="so-name">' + esc(p.name) + '</span><span class="so-price">' + formatPrice(p.price) + '</span></a>';
+      }).join("");
+    }
+    function sendPhoto(dataUrl) {
+      fetch("/api/photo-search", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ image: dataUrl })
+      }).then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (j) { return { status: r.status, json: j }; });
+      }).then(function (out) {
+        btn.disabled = false;
+        if (out.json && out.json.error === "not_configured") {
+          showError("Photo search is almost ready — please use text search for now.");
+          return;
+        }
+        if (out.status !== 200 || !out.json || out.json.error) {
+          showError("That photo could not be read — try another photo or text search.");
+          return;
+        }
+        renderResults(out.json);
+      }).catch(function () {
+        btn.disabled = false;
+        showError("That photo could not be read — try another photo or text search.");
+      });
+    }
+    function handleFile(file) {
+      if (!file) return;
+      resSec.hidden = true;
+      btn.disabled = true;
+      setStatus("Looking at your photo…");
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function () {
+        try {
+          var scale = Math.min(1, 768 / Math.max(img.width, img.height));
+          var canvas = document.createElement("canvas");
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+          URL.revokeObjectURL(url);
+          sendPhoto(canvas.toDataURL("image/jpeg", 0.85));
+        } catch (e) {
+          btn.disabled = false;
+          showError("That photo could not be read — try another photo or text search.");
+        }
+      };
+      img.onerror = function () {
+        URL.revokeObjectURL(url);
+        btn.disabled = false;
+        showError("That photo could not be read — try another photo or text search.");
+      };
+      img.src = url;
+    }
+    btn.addEventListener("click", function () { fileInput.click(); });
+    fileInput.addEventListener("change", function () {
+      handleFile(fileInput.files && fileInput.files[0]);
+      fileInput.value = "";
     });
   })();
 </script>
