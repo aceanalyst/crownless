@@ -313,11 +313,14 @@ a.drop-strip { text-decoration:none; }
       if (currentFilter === "womenshoes") return p.gender === "women" && isShoe(p);
       return currentFilter === "all" || p.gender === currentFilter;
     }));
+    // Only the #shop pills show the selected state. The top tabs are
+    // shortcuts and never highlight (owner request, 2026-12-02).
     document.querySelectorAll("[data-filter-btn]").forEach(function (btn) {
+      if (btn.classList.contains("top-tab")) { btn.classList.remove("selected"); return; }
       btn.classList.toggle("selected", btn.getAttribute("data-filter-btn") === currentFilter);
     });
     document.querySelectorAll("[data-tab]").forEach(function (tab) {
-      tab.classList.toggle("active", tab.getAttribute("data-tab") === currentFilter);
+      tab.classList.remove("active");
     });
   }
 
@@ -765,7 +768,6 @@ a.drop-strip { text-decoration:none; }
       t.addEventListener("click", function () {
         var name = t.getAttribute("data-soon");
         document.querySelectorAll(".top-tab").forEach(function (x) { x.classList.remove("selected"); });
-        t.classList.add("selected");
         if (title) title.textContent = name;
         if (text) text.textContent = copy[name] || "";
         if (panel) {
