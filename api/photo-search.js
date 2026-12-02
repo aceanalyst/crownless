@@ -116,3 +116,5 @@ module.exports = async function handler(req, res) {
     description: typeof parsed.description === "string" ? parsed.description : ""
   });
 };
+
+// Activated 2026-12-02: GEMINI_API_KEY set on the Vercel project (Production).
