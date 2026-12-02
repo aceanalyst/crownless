@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CROWNLESS — Bold Fashion for Men & Women | Nigeria</title>
-<link rel="stylesheet" href="styles.css?v=22">
+<link rel="stylesheet" href="styles.css?v=23">
 </head>
 <body>
 
@@ -298,11 +298,12 @@
     renderGrid(document.getElementById("shopGrid"), list);
     renderGrid(document.getElementById("saleGrid"), displayOrder.filter(function (p) {
       if (!p.oldPrice) return false;
-      // Sale keeps mirroring the whole catalogue under Men/Women (shoes
-      // included, as before); under a Shoes pill it shows that gender's
-      // shoes on sale.
+      // Sale follows the shop's separation (owner rule, 2026-12-02):
+      // under Men/Women/all it shows clothes on sale only; under a
+      // Shoes pill it shows that gender's shoes on sale.
       if (currentFilter === "menshoes") return p.gender === "men" && isShoe(p);
       if (currentFilter === "womenshoes") return p.gender === "women" && isShoe(p);
+      if (isShoe(p)) return false;
       return currentFilter === "all" || p.gender === currentFilter;
     }));
     // Only the #shop pills show the selected state. The top tabs are
