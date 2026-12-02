@@ -64,18 +64,26 @@ module.exports = async function handler(req, res) {
     generationConfig: { temperature: 0.1, responseMimeType: "application/json" }
   };
 
-  var upstream;
-  try {
-    upstream = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "x-goog-api-key": key },
-      body: JSON.stringify(payload)
-    });
-  } catch (e) {
-    return send(res, 502, { error: "lookup_failed" });
+  var MODELS = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash"];
+  var upstream = null;
+  var lastStatus = 0;
+  for (var mi = 0; mi < MODELS.length; mi++) {
+    try {
+      upstream = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + MODELS[mi] + ":generateContent", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-goog-api-key": key },
+        body: JSON.stringify(payload)
+      });
+    } catch (e) {
+      return send(res, 502, { error: "lookup_failed" });
+    }
+    if (upstream.ok) break;
+    lastStatus = upstream.status;
+    upstream = null;
+    if (lastStatus !== 404) break;
   }
-  if (!upstream.ok) {
-    return send(res, 502, { error: "lookup_failed", upstream_status: upstream.status });
+  if (!upstream) {
+    return send(res, 502, { error: "lookup_failed", upstream_status: lastStatus });
   }
 
   var text = "";
