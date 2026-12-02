@@ -178,15 +178,25 @@
 
     var photos = [product.image].concat(product.gallery || []);
     var allPhotos = photos;
-    var perColour = product.colourShots ? product.colourShots : ((product.colours && allPhotos.length === product.colours.length * 2) ? 2 : 0);
+    var isShoe = product.id && product.id.charAt(0) === "s";
+    // Clothes with a flat lead photo (owner rollout, 2026-12-02): the first
+    // photo is the flat; the per-colour blocks are computed on the photos
+    // after it (the original model set), so the block indexes do not shift.
+    // The initial view is the flat followed by colour 0's block + tail;
+    // picking a colour shows that colour's model block + tail. Products
+    // without a flat lead keep the original behaviour exactly.
+    var hasFlat = !isShoe && product.flatLead ? true : false;
+    var basePhotos = hasFlat ? allPhotos.slice(1) : allPhotos;
+    var perColour = product.colourShots ? product.colourShots : ((product.colours && basePhotos.length === product.colours.length * 2) ? 2 : 0);
     // Shoe photos are a small mixed vendor set, never colour-blocked, so a
     // per-colour slice leaves later colours empty: every shoe colour shows
     // the full photo set (owner report, 2026-12-02).
-    if (product.id && product.id.charAt(0) === "s") { perColour = 0; }
-    var sharedTail = perColour ? allPhotos.slice(product.colours.length * perColour) : [];
+    if (isShoe) { perColour = 0; }
+    var sharedTail = perColour ? basePhotos.slice(product.colours.length * perColour) : [];
     function photosFor(ci) {
       if (!perColour) { return allPhotos; }
-      return allPhotos.slice(ci * perColour, (ci + 1) * perColour).concat(sharedTail);
+      var block = basePhotos.slice(ci * perColour, (ci + 1) * perColour).concat(sharedTail);
+      return (hasFlat && ci === 0) ? [allPhotos[0]].concat(block) : block;
     }
     if (perColour) { photos = photosFor(0); }
     var slides = photos.map(function (src) {
