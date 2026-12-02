@@ -201,7 +201,10 @@
 
     var others = PRODUCTS.filter(function (x) { return x.id !== product.id && x.gender === product.gender; });
     var sameCat = others.filter(function (x) { return x.category === product.category; });
-    var diffCat = others.filter(function (x) { return x.category !== product.category; });
+    // Similar Styles / You Might Also Like stay in the same group: shoe pages
+    // recommend other shoes, clothes pages recommend clothes (2026-12-02).
+    // (Categories never mix the two groups, so sameCat is already pure.)
+    var diffCat = others.filter(function (x) { return x.category !== product.category && (x.id.charAt(0) === "s") === (product.id.charAt(0) === "s"); });
     var similar = [];
     var TOPCATS = ["Tees", "Polos", "Hoodies", "Shirts", "Jackets"];
     var BOTCATS = ["Pants", "Jeans", "Shorts", "Skirts"];

@@ -189,7 +189,7 @@ a.drop-strip { text-decoration:none; }
     </div>
   </section>
   <section class="section" id="shop">
-    <div class="gender-pills"><button type="button" data-filter-btn="men">Men</button><button type="button" data-filter-btn="women">Women</button></div>
+    <div class="gender-pills"><button type="button" data-filter-btn="men">Men</button><button type="button" data-filter-btn="women">Women</button><button type="button" data-filter-btn="menshoes">Men's Shoes</button><button type="button" data-filter-btn="womenshoes">Women's Shoes</button></div>
     <div class="grid" id="shopGrid"></div>
   </section>
 
@@ -266,16 +266,34 @@ a.drop-strip { text-decoration:none; }
     var tmp = displayOrder[i]; displayOrder[i] = displayOrder[j]; displayOrder[j] = tmp;
   }
 
+  // Shoes (ids starting "s") sit under their own "Men's Shoes" / "Women's
+  // Shoes" shop pills so they no longer mix into the clothes grids
+  // (owner request, 2026-12-02).
+  function isShoe(p) { return p.id.charAt(0) === "s"; }
+  function inFilter(p) {
+    if (currentFilter === "all") return true;
+    if (currentFilter === "menshoes") return p.gender === "men" && isShoe(p);
+    if (currentFilter === "womenshoes") return p.gender === "women" && isShoe(p);
+    if (currentFilter === "men" || currentFilter === "women") return p.gender === currentFilter && !isShoe(p);
+    return p.gender === currentFilter;
+  }
+
   function applyShop() {
     var list = displayOrder.filter(function (p) {
-      var genderOk = currentFilter === "all" || p.gender === currentFilter;
+      var genderOk = inFilter(p);
       var q = currentQuery.trim().toLowerCase();
       var queryOk = !q || (p.name + " " + p.category + " " + p.gender).toLowerCase().indexOf(q) !== -1;
       return genderOk && queryOk;
     });
     renderGrid(document.getElementById("shopGrid"), list);
     renderGrid(document.getElementById("saleGrid"), displayOrder.filter(function (p) {
-      return p.oldPrice && (currentFilter === "all" || p.gender === currentFilter);
+      if (!p.oldPrice) return false;
+      // Sale keeps mirroring the whole catalogue under Men/Women (shoes
+      // included, as before); under a Shoes pill it shows that gender's
+      // shoes on sale.
+      if (currentFilter === "menshoes") return p.gender === "men" && isShoe(p);
+      if (currentFilter === "womenshoes") return p.gender === "women" && isShoe(p);
+      return currentFilter === "all" || p.gender === currentFilter;
     }));
     document.querySelectorAll("[data-filter-btn]").forEach(function (btn) {
       btn.classList.toggle("selected", btn.getAttribute("data-filter-btn") === currentFilter);
@@ -410,17 +428,18 @@ a.drop-strip { text-decoration:none; }
           var hay = (p.category + " " + label).toLowerCase();
           if (tokens(q).every(function (t) { return tokenHit(hay, t); })) {
             seen[key] = true;
-            cats.push({ gender: p.gender, category: p.category, label: label });
+            var shoeCat = p.id.charAt(0) === "s";
+            cats.push({ gender: p.gender, category: p.category, label: label, filter: shoeCat ? (p.gender === "men" ? "menshoes" : "womenshoes") : p.gender });
           }
         });
       }
       catsSec.hidden = cats.length === 0;
       chipsEl.innerHTML = cats.map(function (c) {
-        return '<button type="button" class="so-chip" data-gender="' + c.gender + '" data-cat="' + esc(c.category) + '">' + esc(c.label) + '</button>';
+        return '<button type="button" class="so-chip" data-gender="' + c.gender + '" data-filter="' + c.filter + '" data-cat="' + esc(c.category) + '">' + esc(c.label) + '</button>';
       }).join("");
       chipsEl.querySelectorAll(".so-chip").forEach(function (chip) {
         chip.addEventListener("click", function () {
-          setFilter(chip.getAttribute("data-gender"));
+          setFilter(chip.getAttribute("data-filter") || chip.getAttribute("data-gender"));
           runSearch(chip.getAttribute("data-cat"));
         });
       });
