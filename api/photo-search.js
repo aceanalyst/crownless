@@ -39,6 +39,24 @@ module.exports = async function handler(req, res) {
   if (typeof body === "string") {
     try { body = JSON.parse(body); } catch (e) { body = null; }
   }
+  if (body && body.debug === "list_models") {
+    try {
+      var mr = await fetch("https://generativelanguage.googleapis.com/v1beta/models", {
+        headers: { "x-goog-api-key": key }
+      });
+      var mj = await mr.json();
+      var names = [];
+      if (mj && Array.isArray(mj.models)) {
+        for (var k = 0; k < mj.models.length; k++) {
+          var meth = mj.models[k].supportedGenerationMethods || [];
+          if (meth.indexOf("generateContent") !== -1) names.push(mj.models[k].name);
+        }
+      }
+      return send(res, 200, { status: mr.status, models: names.slice(0, 80) });
+    } catch (e) {
+      return send(res, 502, { error: "debug_failed" });
+    }
+  }
   if (!body || typeof body.image !== "string") {
     return send(res, 400, { error: "bad_request" });
   }
