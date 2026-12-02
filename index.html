@@ -46,6 +46,7 @@
 <div class="search-pill">
   <label class="pill-inner">🔍
     <input type="search" id="searchInput" placeholder="Search jeans, hoodies, tees…" aria-label="Search products">
+    <button type="button" id="pillPhotoBtn" aria-label="Search by photo" style="flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:40px;height:40px;margin:-8px -8px -8px 0;padding:0;border:none;background:transparent;color:#111;border-radius:50%;cursor:pointer;-webkit-tap-highlight-color:transparent;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1 2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button>
   </label>
 </div>
 
@@ -490,6 +491,15 @@ a.drop-strip { text-decoration:none; }
     }
     pill.addEventListener("focus", openOverlay);
     pill.addEventListener("click", openOverlay);
+    // Camera shortcut at the right end of the pill (owner request,
+    // 2026-12-02): opens the overlay and starts photo search in the same
+    // tap, so iOS Safari keeps the user gesture for the file picker.
+    document.getElementById("pillPhotoBtn").addEventListener("click", function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      openOverlay();
+      document.getElementById("soPhotoBtn").click();
+    });
     document.getElementById("soBack").addEventListener("click", closeOverlay);
     document.getElementById("soAll").addEventListener("click", function () {
       closeOverlay();
