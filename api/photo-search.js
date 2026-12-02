@@ -67,6 +67,7 @@ module.exports = async function handler(req, res) {
   var MODELS = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash"];
   var upstream = null;
   var lastStatus = 0;
+  var lastError = "";
   for (var mi = 0; mi < MODELS.length; mi++) {
     try {
       upstream = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + MODELS[mi] + ":generateContent", {
@@ -79,11 +80,16 @@ module.exports = async function handler(req, res) {
     }
     if (upstream.ok) break;
     lastStatus = upstream.status;
+    try {
+      var errText = await upstream.text();
+      var mm = errText.match(/"message"\s*:\s*"([^"]{1,240})"/);
+      lastError = mm ? mm[1] : errText.slice(0, 200);
+    } catch (e2) { lastError = ""; }
     upstream = null;
     if (lastStatus !== 404) break;
   }
   if (!upstream) {
-    return send(res, 502, { error: "lookup_failed", upstream_status: lastStatus });
+    return send(res, 502, { error: "lookup_failed", upstream_status: lastStatus, upstream_error: lastError });
   }
 
   var text = "";
