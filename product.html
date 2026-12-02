@@ -179,6 +179,10 @@
     var photos = [product.image].concat(product.gallery || []);
     var allPhotos = photos;
     var perColour = product.colourShots ? product.colourShots : ((product.colours && allPhotos.length === product.colours.length * 2) ? 2 : 0);
+    // Shoe photos are a small mixed vendor set, never colour-blocked, so a
+    // per-colour slice leaves later colours empty: every shoe colour shows
+    // the full photo set (owner report, 2026-12-02).
+    if (product.id && product.id.charAt(0) === "s") { perColour = 0; }
     var sharedTail = perColour ? allPhotos.slice(product.colours.length * perColour) : [];
     function photosFor(ci) {
       if (!perColour) { return allPhotos; }
@@ -231,6 +235,13 @@
       if (pairedItem) {
         styleWith = [pairedItem].concat(styleWith.filter(function (x) { return x.id !== pairedItem.id; }));
       }
+    }
+    // Rotate the picks on every visit (owner request, 2026-12-02): shuffle
+    // before slicing, so the visible row, the "View more" set and the
+    // reserved usedIds set all rotate together. Selection rules unchanged.
+    for (var si = styleWith.length - 1; si > 0; si--) {
+      var sj = Math.floor(Math.random() * (si + 1));
+      var stmp = styleWith[si]; styleWith[si] = styleWith[sj]; styleWith[sj] = stmp;
     }
     // Style It With pool: up to 12 picks, all reserved in usedIds upfront so
     // Similar Styles / You Might Also Like never repeat any of them. The row
