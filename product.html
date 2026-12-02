@@ -34,6 +34,7 @@
 .colour-swatch.selected { color: transparent !important; border-color: #111 !important; box-shadow: 0 0 0 2px #fff, 0 0 0 4px #111 !important; }
 #addBtn { background: #111 !important; color: #fff !important; }
 .gtrack img { cursor: zoom-in; }
+@media (max-width: 899px) { .product-photo .gallery .gtrack.single img { flex: 0 0 100% !important; width: 100% !important; height: auto !important; aspect-ratio: 5 / 5.4; } }
 .g-counter { position: absolute; right: 10px; bottom: 10px; background: rgba(0,0,0,.55); color: #fff; font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 999px; z-index: 3; }
 @media (max-width: 899px) { .g-arrow { display: none; } }
 .lightbox { position: fixed; inset: 0; background: #000; z-index: 300; }
@@ -296,24 +297,70 @@
     tickTimer();
     setInterval(tickTimer, 20000);
 
-    // Swipeable gallery: sliding track - arrows, dots and touch swipe move the track
+    // Swipeable gallery with a looping peek: the track ends with clones of the
+    // first two photos, so the peek slot after the last photo shows photo 1
+    // instead of blank space, and stepping past either end wraps around.
+    // Dots and the counter always show the real photo index.
     var galleryEl = document.getElementById("gallery");
     var trackEl = document.getElementById("gtrack");
     var dotEls = document.querySelectorAll(".gallery-dots .dot");
-    var slideCount = trackEl.querySelectorAll("img").length;
+    var slideCount = photos.length;
     var curSlide = 0;
+    var pos = 0; // track position; position slideCount is the clone of photo 1
+    function trackHTML(list) {
+      var html = list.map(function (src) { return '<img src="' + src + '" alt="' + product.name + '">'; }).join("");
+      if (list.length > 1) {
+        html += '<img src="' + list[0] + '" alt="' + product.name + '" aria-hidden="true">';
+        html += '<img src="' + list[1] + '" alt="' + product.name + '" aria-hidden="true">';
+      }
+      return html;
+    }
+    trackEl.innerHTML = trackHTML(photos);
     function slideStep() {
       var imgs = trackEl.querySelectorAll("img");
       return imgs.length > 1 ? (imgs[1].offsetLeft - imgs[0].offsetLeft) : galleryEl.clientWidth;
     }
-    function goTo(i) {
-      curSlide = Math.max(0, Math.min(slideCount - 1, i));
-      trackEl.style.transform = "translateX(" + (-curSlide * slideStep()) + "px)";
+    function setPos(p, animate) {
+      pos = p;
+      if (!animate) { trackEl.style.transition = "none"; }
+      trackEl.style.transform = "translateX(" + (-pos * slideStep()) + "px)";
+      if (!animate) { void trackEl.offsetWidth; trackEl.style.transition = ""; }
+      curSlide = slideCount ? ((pos % slideCount) + slideCount) % slideCount : 0;
       dotEls.forEach(function (d, di) { d.classList.toggle("active", di === curSlide); });
       syncCounter();
     }
-    document.getElementById("gPrev").addEventListener("click", function () { goTo(curSlide - 1); });
-    document.getElementById("gNext").addEventListener("click", function () { goTo(curSlide + 1); });
+    function goTo(i) {
+      if (pos === slideCount) { setPos(0, false); }
+      setPos(Math.max(0, Math.min(slideCount - 1, i)), true);
+    }
+    function goNext() {
+      if (slideCount <= 1) { return; }
+      if (pos === slideCount) { setPos(0, false); setPos(1, true); return; }
+      setPos(pos + 1, true);
+      if (pos === slideCount) {
+        setTimeout(function () { if (pos === slideCount) { setPos(0, false); } }, 380);
+      }
+    }
+    function goPrev() {
+      if (slideCount <= 1) { return; }
+      if (pos === 0) {
+        setPos(slideCount, false);
+        setPos(slideCount - 1, true);
+      } else {
+        setPos(pos - 1, true);
+      }
+    }
+    function layoutGallery() {
+      var single = slideCount <= 1;
+      trackEl.classList.toggle("single", single);
+      document.querySelector(".gallery-dots").style.display = single ? "none" : "";
+      document.getElementById("gCounter").style.display = single ? "none" : "";
+      document.getElementById("gPrev").style.display = single ? "none" : "";
+      document.getElementById("gNext").style.display = single ? "none" : "";
+    }
+    layoutGallery();
+    document.getElementById("gPrev").addEventListener("click", goPrev);
+    document.getElementById("gNext").addEventListener("click", goNext);
     dotEls.forEach(function (d) {
       d.addEventListener("click", function () { goTo(parseInt(d.getAttribute("data-dot"), 10)); });
     });
@@ -326,7 +373,7 @@
       if (touchX === null) { return; }
       var dx = e.changedTouches[0].clientX - touchX;
       var dy = e.changedTouches[0].clientY - touchY;
-      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { lastSwipeAt = Date.now(); goTo(curSlide + (dx < 0 ? 1 : -1)); }
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { lastSwipeAt = Date.now(); if (dx < 0) { goNext(); } else { goPrev(); } }
       touchX = null; touchY = null;
     }, { passive: true });
 
@@ -377,7 +424,7 @@
 
     function setGallery(list) {
       photos = list;
-      trackEl.innerHTML = list.map(function (src) { return '<img src="' + src + '" alt="' + product.name + '">'; }).join("");
+      trackEl.innerHTML = trackHTML(list);
       document.querySelector(".gallery-dots").innerHTML = list.map(function (_, i) {
         return '<button class="dot' + (i === 0 ? " active" : "") + '" data-dot="' + i + '" type="button" aria-label="Photo ' + (i + 1) + '"></button>';
       }).join("");
@@ -393,7 +440,9 @@
           openLightbox();
         });
       });
-      goTo(0);
+      pos = 0;
+      layoutGallery();
+      setPos(0, false);
     }
 
     document.getElementById("sgToggle").addEventListener("click", function () {
