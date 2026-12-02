@@ -39,38 +39,6 @@ module.exports = async function handler(req, res) {
   if (typeof body === "string") {
     try { body = JSON.parse(body); } catch (e) { body = null; }
   }
-  if (body && body.debug === "gen") {
-    var gmodel = typeof body.model === "string" ? body.model : "gemini-2.5-flash";
-    try {
-      var gr = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + gmodel + ":generateContent", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "x-goog-api-key": key },
-        body: JSON.stringify({ contents: [{ parts: [{ text: "Say OK" }] }] })
-      });
-      var gt = await gr.text();
-      return send(res, 200, { status: gr.status, body: gt.slice(0, 400) });
-    } catch (e) {
-      return send(res, 502, { error: "debug_failed" });
-    }
-  }
-  if (body && body.debug === "list_models") {
-    try {
-      var mr = await fetch("https://generativelanguage.googleapis.com/v1beta/models", {
-        headers: { "x-goog-api-key": key }
-      });
-      var mj = await mr.json();
-      var names = [];
-      if (mj && Array.isArray(mj.models)) {
-        for (var k = 0; k < mj.models.length; k++) {
-          var meth = mj.models[k].supportedGenerationMethods || [];
-          if (meth.indexOf("generateContent") !== -1) names.push(mj.models[k].name);
-        }
-      }
-      return send(res, 200, { status: mr.status, models: names.slice(0, 80) });
-    } catch (e) {
-      return send(res, 502, { error: "debug_failed" });
-    }
-  }
   if (!body || typeof body.image !== "string") {
     return send(res, 400, { error: "bad_request" });
   }
@@ -96,10 +64,11 @@ module.exports = async function handler(req, res) {
     generationConfig: { temperature: 0.1, responseMimeType: "application/json" }
   };
 
-  var MODELS = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash"];
+  // New-user Gemini keys (late 2026) cannot use the 2.x models; Google
+  // steers new keys to the 3.5 generation. Fall through on 404/429/503.
+  var MODELS = ["gemini-3.5-flash-lite", "gemini-3.5-flash", "gemini-3.6-flash", "gemini-flash-latest"];
   var upstream = null;
   var lastStatus = 0;
-  var lastError = "";
   for (var mi = 0; mi < MODELS.length; mi++) {
     try {
       upstream = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + MODELS[mi] + ":generateContent", {
@@ -112,16 +81,11 @@ module.exports = async function handler(req, res) {
     }
     if (upstream.ok) break;
     lastStatus = upstream.status;
-    try {
-      var errText = await upstream.text();
-      var mm = errText.match(/"message"\s*:\s*"([^"]{1,240})"/);
-      lastError = mm ? mm[1] : errText.slice(0, 200);
-    } catch (e2) { lastError = ""; }
     upstream = null;
-    if (lastStatus !== 404) break;
+    if (lastStatus !== 404 && lastStatus !== 429 && lastStatus !== 503) break;
   }
   if (!upstream) {
-    return send(res, 502, { error: "lookup_failed", upstream_status: lastStatus, upstream_error: lastError });
+    return send(res, 502, { error: "lookup_failed", upstream_status: lastStatus });
   }
 
   var text = "";
