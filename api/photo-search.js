@@ -58,10 +58,10 @@ module.exports = async function handler(req, res) {
     contents: [{
       parts: [
         { text: PROMPT },
-        { inline_data: { mime_type: mime, data: data } }
+        { inlineData: { mimeType: mime, data: data } }
       ]
     }],
-    generationConfig: { temperature: 0.1, response_mime_type: "application/json" }
+    generationConfig: { temperature: 0.1, responseMimeType: "application/json" }
   };
 
   var upstream;
@@ -75,7 +75,7 @@ module.exports = async function handler(req, res) {
     return send(res, 502, { error: "lookup_failed" });
   }
   if (!upstream.ok) {
-    return send(res, 502, { error: "lookup_failed" });
+    return send(res, 502, { error: "lookup_failed", upstream_status: upstream.status });
   }
 
   var text = "";
