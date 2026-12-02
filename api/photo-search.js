@@ -39,6 +39,20 @@ module.exports = async function handler(req, res) {
   if (typeof body === "string") {
     try { body = JSON.parse(body); } catch (e) { body = null; }
   }
+  if (body && body.debug === "gen") {
+    var gmodel = typeof body.model === "string" ? body.model : "gemini-2.5-flash";
+    try {
+      var gr = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + gmodel + ":generateContent", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-goog-api-key": key },
+        body: JSON.stringify({ contents: [{ parts: [{ text: "Say OK" }] }] })
+      });
+      var gt = await gr.text();
+      return send(res, 200, { status: gr.status, body: gt.slice(0, 400) });
+    } catch (e) {
+      return send(res, 502, { error: "debug_failed" });
+    }
+  }
   if (body && body.debug === "list_models") {
     try {
       var mr = await fetch("https://generativelanguage.googleapis.com/v1beta/models", {
