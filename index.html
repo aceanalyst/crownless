@@ -26,6 +26,7 @@
   <nav class="menu-panel" id="menuPanel">
     <a href="#shop" data-filter-link="men">Men</a>
       <a href="#shop" data-filter-link="women">Women</a>
+    <a href="shoes.html">Shoes</a>
     <a href="#sale">Sale</a>
     <a href="login.html">Login</a>
     <a href="signup.html">Sign Up</a>
@@ -123,8 +124,8 @@ a.drop-strip { text-decoration:none; }
 .card-name { font-size:0.65rem !important; line-height:1.3; }
 .card-meta { font-size:0.6rem !important; }
 .card-price { font-size:0.7rem !important; }
-.gender-pills { display:flex; gap:8px; margin:0 0 14px; }
-.gender-pills button { border:1px solid #111; background:#fff; color:#111; font-size:14px; font-weight:600; padding:8px 22px; border-radius:999px; cursor:pointer; }
+.gender-pills { display:flex; gap:6px; margin:0 0 14px; }
+.gender-pills button { border:1px solid #111; background:#fff; color:#111; font-size:12px; font-weight:600; padding:6px 10px; border-radius:999px; cursor:pointer; white-space:nowrap; }
 .gender-pills button.selected { background:#111; color:#fff; }
 </style>
 <section class="hero-photo">
@@ -139,6 +140,7 @@ a.drop-strip { text-decoration:none; }
 
 
 <div class="cat-row-wrap">
+  <h2>Shop by Category</h2>
   <div class="cat-row">
     <button type="button" class="cat-chip" data-chip-q="joggers"><img data-chip-img="m7" alt="Joggers"><span>Joggers</span></button>
     <button type="button" class="cat-chip" data-chip-q="jeans"><img data-chip-img="m32" alt="Jeans"><span>Jeans</span></button>
@@ -148,7 +150,7 @@ a.drop-strip { text-decoration:none; }
     <button type="button" class="cat-chip" data-chip-q="set"><img data-chip-img="m58" alt="Sets"><span>Sets</span></button>
     <button type="button" class="cat-chip" data-chip-q="dress" data-chip-gender="women"><img data-chip-img="w13" alt="Dresses"><span>Dresses</span></button>
     <button type="button" class="cat-chip" data-chip-q="hat"><img data-chip-img="m49" alt="Hats"><span>Hats</span></button>
-    <button type="button" class="cat-chip" data-filter-btn="menshoes" data-shoes-goto><img data-chip-img="s1" alt="Shoes"><span>Shoes</span></button>
+    <a class="cat-chip" href="shoes.html"><img data-chip-img="s1" alt="Shoes"><span>Shoes</span></a>
   </div>
 </div>
 
@@ -182,7 +184,7 @@ a.drop-strip { text-decoration:none; }
   <h2>Shoes</h2>
   <p class="shoes-sub">Boots, sneakers, loafers &amp; more</p>
   <div class="rail" id="shoesRail"></div>
-  <button type="button" class="shoes-all-btn" data-filter-btn="menshoes" data-shoes-goto>Shop All Men&#8217;s Shoes</button>
+  <a class="shoes-all-btn" href="shoes.html">Shop All Men&#8217;s Shoes</a>
 </div>
 
 <main class="wrap">
@@ -218,6 +220,7 @@ a.drop-strip { text-decoration:none; }
       <strong>Shop</strong>
       <a href="#shop" data-filter-link="men">Men</a>
       <a href="#shop" data-filter-link="women">Women</a>
+      <a href="shoes.html">Shoes</a>
       <a href="#sale">Sale</a>
     </div>
     <div>
@@ -524,12 +527,16 @@ a.drop-strip { text-decoration:none; }
 .hero-photo .hero-overlay .kicker { background: #b02a21; padding: 5px 12px; border-radius: 999px; align-self: flex-start; }
 .hero-photo .hero-overlay h1 { font-size: clamp(2.9rem, 12vw, 5rem); line-height: .98; }
 .hero-photo .hero-overlay .shop-link { background: #fff; color: #111; text-decoration: none; padding: 13px 32px; border-radius: 999px; align-self: flex-start; margin-top: 16px; }
-.cat-row-wrap { max-width: 1100px; margin: 0 auto; padding: 18px 16px 2px; }
-.cat-row { display: flex; gap: 16px; overflow-x: auto; scrollbar-width: none; }
+.cat-row-wrap { max-width: 1100px; margin: 0 auto; padding: 22px 16px 2px; }
+.cat-row-wrap h2 { font-size: clamp(24px, 6vw, 36px); font-weight: 800; text-transform: uppercase; margin: 0 0 14px 2px; }
+.cat-row { display: flex; gap: 12px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; padding: 2px 2px 12px; }
 .cat-row::-webkit-scrollbar { display: none; }
-.cat-chip { flex: 0 0 auto; background: none; border: none; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 7px; font: inherit; padding: 0; }
-.cat-chip img { width: 66px; height: 66px; border-radius: 50%; object-fit: cover; background: #f3f3f3; border: 1px solid #eee; display: block; }
-.cat-chip span { font-size: .72rem; font-weight: 700; color: #111; }
+.cat-chip { position: relative; display: block; text-decoration: none; flex: 0 0 auto; width: 118px; aspect-ratio: 3 / 4; border: none; border-radius: 14px; overflow: hidden; cursor: pointer; padding: 0; font: inherit; background: #f3f3f3; box-shadow: 0 4px 14px rgba(0, 0, 0, .14); scroll-snap-align: start; text-align: left; }
+.cat-chip img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.cat-chip::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 58%; background: linear-gradient(to top, rgba(0, 0, 0, .72), rgba(0, 0, 0, 0)); pointer-events: none; }
+.cat-chip span { position: absolute; left: 10px; right: 8px; bottom: 9px; z-index: 1; font-size: .86rem; font-weight: 800; color: #fff; line-height: 1.15; text-shadow: 0 1px 3px rgba(0, 0, 0, .35); }
+.cat-chip span::after { content: " ›"; opacity: .85; }
+@media (min-width: 700px) { .cat-chip { width: 138px; } }
 .rail-sec { max-width: 1100px; margin: 0 auto; padding: 22px 16px 4px; }
 .rail-sec h2 { font-size: clamp(24px, 6vw, 36px); font-weight: 800; text-transform: uppercase; margin: 0 0 14px 2px; display: flex; align-items: center; gap: 10px; }
 .new-tag { background: #b02a21; color: #fff; font-size: .65rem; font-weight: 800; padding: 3px 9px; border-radius: 999px; letter-spacing: 1px; }
@@ -537,7 +544,7 @@ a.drop-strip { text-decoration:none; }
 .rail::-webkit-scrollbar { display: none; }
 .rail .card { flex: 0 0 148px; }
 .shoes-sub { color: #555; font-size: .92rem; margin: -8px 0 14px 2px; }
-.shoes-all-btn { display: block; margin: 16px auto 6px; background: #111; color: #fff; border: none; font: inherit; font-weight: 800; text-transform: uppercase; letter-spacing: .5px; padding: 13px 30px; border-radius: 999px; cursor: pointer; }
+.shoes-all-btn { display: block; margin: 16px auto 6px; background: #111; color: #fff; border: none; font: inherit; font-size: .8rem; font-weight: 800; text-transform: uppercase; letter-spacing: .5px; padding: 11px 24px; border-radius: 999px; cursor: pointer; text-align: center; text-decoration: none; }
 </style>
 <script>
   // Engaging homepage pieces (owner request, 2026-11-30, Fashion Nova style):
@@ -575,10 +582,16 @@ a.drop-strip { text-decoration:none; }
     }
     var shoesRail = document.getElementById("shoesRail");
     if (shoesRail) {
-      var shoeIds = ["s1", "s2", "s16", "s17", "s63", "s107", "s19", "s20", "s33", "s11"];
-      shoesRail.innerHTML = shoeIds.map(function (id) {
-        var p = findProduct(id);
-        return p ? productCardHTML(p) : "";
+      // Rotating shoes: shuffle all men's shoes on every page load and
+      // show the first 10, so the rail shows a different mix each visit
+      // (owner request, 2026-12-02).
+      var menShoes = PRODUCTS.filter(function (p) { return p.gender === "men" && isShoe(p); });
+      for (var si = menShoes.length - 1; si > 0; si--) {
+        var sj = Math.floor(Math.random() * (si + 1));
+        var stmp = menShoes[si]; menShoes[si] = menShoes[sj]; menShoes[sj] = stmp;
+      }
+      shoesRail.innerHTML = menShoes.slice(0, 10).map(function (p) {
+        return productCardHTML(p);
       }).join("");
     }
     document.querySelectorAll("[data-shoes-goto]").forEach(function (el) {
