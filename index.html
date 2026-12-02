@@ -49,6 +49,11 @@
     <button type="button" id="pillPhotoBtn" aria-label="Search by photo" style="flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:40px;height:40px;margin:-8px -8px -8px 0;padding:0;border:none;background:transparent;color:#111;border-radius:50%;cursor:pointer;-webkit-tap-highlight-color:transparent;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1 2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button>
   </label>
 </div>
+<!-- Photo-search file input lives OUTSIDE the overlay and is invisible but
+     rendered (never display:none): iOS Safari refuses to open the picker
+     for a display:none input, and the pill camera must reach it while the
+     overlay is still closed. -->
+<input type="file" id="soPhotoInput" accept="image/*" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;">
 
 
 <div class="search-overlay" id="searchOverlay" hidden>
@@ -62,7 +67,6 @@
   <div class="so-body">
     <div class="so-sec" id="soPhotoSec">
       <button type="button" class="so-photo-btn" id="soPhotoBtn"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><span>Search by photo</span></button>
-      <input type="file" id="soPhotoInput" accept="image/*" hidden>
       <p class="so-photo-status" id="soPhotoStatus" hidden></p>
     </div>
     <div class="so-sec" id="soPhotoResSec" hidden>
@@ -484,6 +488,10 @@ a.drop-strip { text-decoration:none; }
       render();
       input.focus({ preventScroll: true });
     }
+    // The photo-search script opens the overlay through this hook once a
+    // photo has actually been picked (the pill camera opens only the
+    // picker; a cancelled picker must leave the homepage untouched).
+    window.openSearchOverlay = openOverlay;
     function closeOverlay() {
       overlay.hidden = true;
       document.body.style.overflow = "";
@@ -492,13 +500,14 @@ a.drop-strip { text-decoration:none; }
     pill.addEventListener("focus", openOverlay);
     pill.addEventListener("click", openOverlay);
     // Camera shortcut at the right end of the pill (owner request,
-    // 2026-12-02): opens the overlay and starts photo search in the same
-    // tap, so iOS Safari keeps the user gesture for the file picker.
+    // 2026-12-02): ONLY the file picker opens — the overlay stays shut
+    // until a photo is actually picked (the photo-search script's change
+    // handler opens it then). The click stays synchronous in the tap so
+    // iOS Safari keeps the user gesture for the picker.
     document.getElementById("pillPhotoBtn").addEventListener("click", function (e) {
       e.preventDefault();
       e.stopPropagation();
-      openOverlay();
-      document.getElementById("soPhotoBtn").click();
+      document.getElementById("soPhotoInput").click();
     });
     document.getElementById("soBack").addEventListener("click", closeOverlay);
     document.getElementById("soAll").addEventListener("click", function () {
@@ -660,7 +669,12 @@ a.drop-strip { text-decoration:none; }
     }
     btn.addEventListener("click", function () { fileInput.click(); });
     fileInput.addEventListener("change", function () {
-      handleFile(fileInput.files && fileInput.files[0]);
+      var file = fileInput.files && fileInput.files[0];
+      // A photo was picked: NOW open the overlay and run the search in
+      // it. On cancel there is no file (and usually no change event), so
+      // nothing opens and the customer stays where they were.
+      if (file && window.openSearchOverlay) window.openSearchOverlay();
+      handleFile(file);
       fileInput.value = "";
     });
   })();
