@@ -148,6 +148,7 @@ a.drop-strip { text-decoration:none; }
     <button type="button" class="cat-chip" data-chip-q="set"><img data-chip-img="m58" alt="Sets"><span>Sets</span></button>
     <button type="button" class="cat-chip" data-chip-q="dress" data-chip-gender="women"><img data-chip-img="w13" alt="Dresses"><span>Dresses</span></button>
     <button type="button" class="cat-chip" data-chip-q="hat"><img data-chip-img="m49" alt="Hats"><span>Hats</span></button>
+    <button type="button" class="cat-chip" data-filter-btn="menshoes" data-shoes-goto><img data-chip-img="s1" alt="Shoes"><span>Shoes</span></button>
   </div>
 </div>
 
@@ -175,6 +176,13 @@ a.drop-strip { text-decoration:none; }
 <div class="rail-sec">
   <h2>Just Landed <span class="new-tag">New</span></h2>
   <div class="rail" id="landedRail"></div>
+</div>
+
+<div class="rail-sec">
+  <h2>Shoes</h2>
+  <p class="shoes-sub">Boots, sneakers, loafers &amp; more</p>
+  <div class="rail" id="shoesRail"></div>
+  <button type="button" class="shoes-all-btn" data-filter-btn="menshoes" data-shoes-goto>Shop All Men&#8217;s Shoes</button>
 </div>
 
 <main class="wrap">
@@ -528,6 +536,8 @@ a.drop-strip { text-decoration:none; }
 .rail { display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
 .rail::-webkit-scrollbar { display: none; }
 .rail .card { flex: 0 0 148px; }
+.shoes-sub { color: #555; font-size: .92rem; margin: -8px 0 14px 2px; }
+.shoes-all-btn { display: block; margin: 16px auto 6px; background: #111; color: #fff; border: none; font: inherit; font-weight: 800; text-transform: uppercase; letter-spacing: .5px; padding: 13px 30px; border-radius: 999px; cursor: pointer; }
 </style>
 <script>
   // Engaging homepage pieces (owner request, 2026-11-30, Fashion Nova style):
@@ -563,6 +573,19 @@ a.drop-strip { text-decoration:none; }
         return p ? productCardHTML(p) : "";
       }).join("");
     }
+    var shoesRail = document.getElementById("shoesRail");
+    if (shoesRail) {
+      var shoeIds = ["s1", "s2", "s16", "s17", "s63", "s107", "s19", "s20", "s33", "s11"];
+      shoesRail.innerHTML = shoeIds.map(function (id) {
+        var p = findProduct(id);
+        return p ? productCardHTML(p) : "";
+      }).join("");
+    }
+    document.querySelectorAll("[data-shoes-goto]").forEach(function (el) {
+      el.addEventListener("click", function () {
+        document.getElementById("shop").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
   })();
 </script>
 <style>
