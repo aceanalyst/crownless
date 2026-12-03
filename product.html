@@ -126,33 +126,8 @@
 </div>
 
 <script src="config.js"></script>
-<script src="products.js"></script>
-<script src="products2.js"></script>
-<script src="products3.js"></script>
-<script src="products4.js"></script>
-<script src="products5.js"></script>
-<script src="products6.js"></script>
-<script src="products7.js"></script>
-<script src="products8.js"></script>
-<script src="products9.js"></script>
-<script src="products10.js"></script>
-<script src="products11.js"></script>
-<script src="products12.js"></script>
-<script src="products13.js"></script>
-<script src="products14.js"></script>
-<script src="products15.js"></script>
-<script src="products16.js"></script>
-<script src="products17.js"></script>
-<script src="products18.js"></script>
-<script src="products19.js"></script>
-<script src="products20.js"></script>
-<script src="products21.js"></script>
-<script src="products22.js"></script>
-<script src="products23.js"></script>
-<script src="products24.js"></script>
-<script src="products25.js"></script>
-<script src="products26.js"></script>
-<script src="products27.js"></script>
+<script src="catalog.js"></script>
+<script src="catalog2.js"></script>
 <script src="app.js"></script>
 <script>
   var root = document.getElementById("productRoot");
@@ -162,7 +137,19 @@
   if (!product) {
     root.innerHTML = '<div class="section"><h2>Product not found</h2>' +
       '<p class="empty-note">This product does not exist. <a href="index.html" style="text-decoration:underline;">Back to shop</a></p></div>';
+  } else if (product.gal) {
+    // Full-resolution gallery lives in an on-demand chunk (product.gal):
+    // load just that chunk, then initialise with the product's photo array.
+    var galScript = document.createElement("script");
+    galScript.src = product.gal;
+    galScript.onload = function () { initProduct((window.GAL && window.GAL[product.id]) || [product.image]); };
+    galScript.onerror = function () { initProduct([product.image]); };
+    document.head.appendChild(galScript);
   } else {
+    initProduct([product.image]);
+  }
+
+  function initProduct(fullPhotos) {
     document.title = product.name + " — CROWNLESS";
     var selectedSize = null;
     var selectedColour = null;
@@ -177,7 +164,7 @@
     var offTag = offPct ? ' <span class="off-tag">' + offPct + "% OFF</span>" : "";
     var offPill = offPct ? '<span class="off-pill">' + offPct + "% OFF</span>" : "";
 
-    var photos = [product.image].concat(product.gallery || []);
+    var photos = fullPhotos.slice();
     var allPhotos = photos;
     var isShoe = product.id && product.id.charAt(0) === "s";
     // Clothes with a flat lead photo (owner rollout, 2026-12-02): the first
