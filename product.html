@@ -152,7 +152,7 @@
   function initProduct(fullPhotos) {
     document.title = product.name + " — CROWNLESS";
     var selectedSize = null;
-    var selectedColour = null;
+    var selectedColour = (product.colours && product.colours.length === 1) ? product.colours[0] : null;
 
     var offPct = product.oldPrice ? Math.round((1 - product.price / product.oldPrice) * 100) : 0;
     var badge = product.badge && product.badge.toLowerCase() !== "new"
@@ -286,6 +286,15 @@
         '<div class="price">' + formatPrice(x.price) + o + "</div></div></article>";
     }
 
+    // Single-colourway products get no colour selector (owner rule,
+    // 2026-12-03): the lone colour is auto-selected above so the cart
+    // still records it. Multi-colour products keep the swatch row.
+    var colourHTML = (product.colours && product.colours.length > 1)
+      ? '<span class="field-label">Colour: <span class="sel-name" id="colourName"></span></span><div class="option-row" id="colourRow">' +
+          product.colours.map(function (c, ci) { return '<button class="option-btn colour-swatch" data-colour="' + c + '" title="' + c + '" style="background:' + swatchFor(c, ci) + '">' + c + "</button>"; }).join("") +
+        "</div>"
+      : "";
+
     root.innerHTML =
       '<div class="product-layout">' +
         '<div class="product-photo"><div class="gallery-wrap"><div class="gallery" id="gallery"><div class="gtrack" id="gtrack">' + slides + "</div></div>" + badge + offPill +
@@ -295,9 +304,7 @@
         '<div class="product-info">' +
           '<div class="name-row"><h1>' + product.name + '</h1><button class="wish-btn" id="wishBtn" type="button" aria-label="Save to favorites">♡</button></div>' +
           '<div class="price' + (product.oldPrice ? " sale" : "") + '">' + formatPrice(product.price) + old + offTag + "</div>" +
-          '<span class="field-label">Colour: <span class="sel-name" id="colourName"></span></span><div class="option-row" id="colourRow">' +
-            product.colours.map(function (c, ci) { return '<button class="option-btn colour-swatch" data-colour="' + c + '" title="' + c + '" style="background:' + swatchFor(c, ci) + '">' + c + "</button>"; }).join("") +
-          "</div>" +
+          colourHTML +
           '<div class="label-row"><span class="field-label">Size</span><button class="sg-link" id="sgToggle" type="button">View Size Guide</button></div><div class="option-row" id="sizeRow">' +
             product.sizes.map(function (s) { return '<button class="option-btn" data-size="' + s + '">' + s + "</button>"; }).join("") +
           "</div>" +
