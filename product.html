@@ -213,6 +213,16 @@
     // recommend other shoes, clothes pages recommend clothes (2026-12-02).
     // (Categories never mix the two groups, so sameCat is already pure.)
     var diffCat = others.filter(function (x) { return x.category !== product.category && (x.id.charAt(0) === "s") === (product.id.charAt(0) === "s"); });
+    // Rotate Similar Styles / You Might Also Like on every visit (owner
+    // request, 2026-12-03): shuffle each candidate list once, here at load,
+    // before the picks below are sliced from them. Same-category items
+    // still come first and the usedIds no-repeat flow is unchanged.
+    [sameCat, diffCat].forEach(function (cand) {
+      for (var qi = cand.length - 1; qi > 0; qi--) {
+        var qj = Math.floor(Math.random() * (qi + 1));
+        var qtmp = cand[qi]; cand[qi] = cand[qj]; cand[qj] = qtmp;
+      }
+    });
     var similar = [];
     var TOPCATS = ["Tees", "Polos", "Hoodies", "Shirts", "Jackets"];
     var BOTCATS = ["Pants", "Jeans", "Shorts", "Skirts"];

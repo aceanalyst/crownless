@@ -683,6 +683,12 @@
     var rail = document.getElementById("landedRail");
     if (rail) {
       var ids = ["m60", "m59", "m58", "m57", "m56", "m55", "m49"];
+      // Rotate the rail (owner request, 2026-12-03): same items, shuffled
+      // fresh on every page load.
+      for (var li = ids.length - 1; li > 0; li--) {
+        var lj = Math.floor(Math.random() * (li + 1));
+        var ltmp = ids[li]; ids[li] = ids[lj]; ids[lj] = ltmp;
+      }
       rail.innerHTML = ids.map(function (id) {
         var p = findProduct(id);
         return p ? productCardHTML(p) : "";
