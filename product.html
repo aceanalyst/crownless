@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Product — CROWNLESS</title>
-<link rel="stylesheet" href="styles.css?v=23">
+<link rel="stylesheet" href="styles.css?v=24">
 <style>
 /* Buy box rebuilt in Fashion Nova's order and sizes, carried in the page itself so no stale cached stylesheet can override it */
 .product-info h1 { font-size: 13px !important; font-weight: 500 !important; margin: 0 !important; }
@@ -154,13 +154,13 @@
     var selectedSize = null;
     var selectedColour = null;
 
+    var offPct = product.oldPrice ? Math.round((1 - product.price / product.oldPrice) * 100) : 0;
     var badge = product.badge && product.badge.toLowerCase() !== "new"
-      ? '<span class="badge badge-' + product.badge.toLowerCase() + '">' + product.badge + "</span>"
+      ? '<span class="badge badge-' + product.badge.toLowerCase() + (offPct ? " badge-below" : "") + '">' + product.badge + "</span>"
       : "";
     var old = product.oldPrice
       ? ' <span class="old-price">' + formatPrice(product.oldPrice) + "</span>"
       : "";
-    var offPct = product.oldPrice ? Math.round((1 - product.price / product.oldPrice) * 100) : 0;
     var offTag = offPct ? ' <span class="off-tag">' + offPct + "% OFF</span>" : "";
     var offPill = offPct ? '<span class="off-pill">' + offPct + "% OFF</span>" : "";
 

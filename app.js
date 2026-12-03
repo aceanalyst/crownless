@@ -76,13 +76,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
 // ---------- product cards (used by index.html) ----------
 function productCardHTML(p) {
+  const off = p.oldPrice ? Math.round((1 - p.price / p.oldPrice) * 100) : 0;
   const badge = p.badge && p.badge.toLowerCase() !== "new"
-    ? '<span class="badge badge-' + p.badge.toLowerCase() + '">' + p.badge + "</span>"
+    ? '<span class="badge badge-' + p.badge.toLowerCase() + (off ? " badge-below" : "") + '">' + p.badge + "</span>"
     : "";
   const old = p.oldPrice
     ? ' <span class="old-price">' + formatPrice(p.oldPrice) + "</span>"
     : "";
-  const off = p.oldPrice ? Math.round((1 - p.price / p.oldPrice) * 100) : 0;
   const pill = off ? '<span class="off-pill">' + off + "% OFF</span>" : "";
   return (
     '<a class="card" href="product.html?id=' + p.id + '">' +
