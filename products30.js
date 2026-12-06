@@ -29,7 +29,7 @@ PRODUCTS.push(
     "XL",
     "XXL"
   ],
-  "details": "PRE-ORDER: This piece ships from the USA. Delivery takes 2-3 weeks. Black wash denim trucker jacket in 69% cotton, 22% lyocell and 9% hemp. Fold-down collar, full front button closure, long sleeves and two buttoned flap chest pockets. Drapey, breathable feel - wear it open over a tee. Due to the specialized wash, each piece is unique.",
+  "details": "PRE-ORDER: This piece ships from the USA. Delivery takes 3–4 weeks. Black wash denim trucker jacket in 69% cotton, 22% lyocell and 9% hemp. Fold-down collar, full front button closure, long sleeves and two buttoned flap chest pockets. Drapey, breathable feel - wear it open over a tee. Due to the specialized wash, each piece is unique.",
   "material": "69% Cotton, 22% Lyocell, 9% Hemp. Machine wash cold, wash with similar colours. Do not bleach."
 }
 );
@@ -65,7 +65,7 @@ PRODUCTS.push(
     "XL",
     "XXL"
   ],
-  "details": "PRE-ORDER: This piece ships from the USA. Delivery takes 2–3 weeks. Black washed zip-up hoodie in 100% cotton. Hood, full front zip closure, long sleeves and kangaroo pockets. Oversized fit — wear it open over a tee. Due to the specialized wash, each piece is unique.",
+  "details": "PRE-ORDER: This piece ships from the USA. Delivery takes 3–4 weeks. Black washed zip-up hoodie in 100% cotton. Hood, full front zip closure, long sleeves and kangaroo pockets. Oversized fit — wear it open over a tee. Due to the specialized wash, each piece is unique.",
   "material": "100% Cotton. Machine wash cold, wash with similar colours. Do not bleach."
 }
 );
@@ -96,7 +96,7 @@ PRODUCTS.push(
   "sizes": [
     "One Size"
   ],
-  "details": "PRE-ORDER: This piece ships from the USA. Delivery takes 2–3 weeks. Genuine Citizen Promaster Dive men's watch with Eco-Drive solar movement — powered by light, so it never needs a battery. 44mm stainless steel case, deep blue dial with luminous hands and markers, unidirectional rotating dive bezel, date window, and a solid stainless steel bracelet. Water resistant to 200 metres. 100% genuine, bought in the USA — supplied in the original box with the purchase receipt included.",
+  "details": "PRE-ORDER: This piece ships from the USA. Delivery takes 3–4 weeks. Genuine Citizen Promaster Dive men's watch with Eco-Drive solar movement — powered by light, so it never needs a battery. 44mm stainless steel case, deep blue dial with luminous hands and markers, unidirectional rotating dive bezel, date window, and a solid stainless steel bracelet. Water resistant to 200 metres. 100% genuine, bought in the USA — supplied in the original box with the purchase receipt included.",
   "material": "Stainless steel case and bracelet, mineral crystal. Eco-Drive solar movement — no battery changes."
 }
 );
@@ -122,7 +122,7 @@ PRODUCTS.push(
   "sizes": [
     "One Size"
   ],
-  "details": "PRE-ORDER: This piece ships from the USA. Delivery takes 2–3 weeks. Genuine Citizen Corso ladies' watch with Eco-Drive solar movement — powered by light, so it never needs a battery. 28mm two-tone stainless steel case and bracelet in silver and rose gold tones, elegant blue dial, and a date window. Water resistant to 100 metres. 100% genuine, bought in the USA — supplied in the original box with the purchase receipt included.",
+  "details": "PRE-ORDER: This piece ships from the USA. Delivery takes 3–4 weeks. Genuine Citizen Corso ladies' watch with Eco-Drive solar movement — powered by light, so it never needs a battery. 28mm two-tone stainless steel case and bracelet in silver and rose gold tones, elegant blue dial, and a date window. Water resistant to 100 metres. 100% genuine, bought in the USA — supplied in the original box with the purchase receipt included.",
   "material": "Two-tone stainless steel case and bracelet, mineral crystal. Eco-Drive solar movement — no battery changes."
 }
 );
@@ -154,7 +154,7 @@ PRODUCTS.push(
     "45",
     "46"
   ],
-  "details": "PRE-ORDER: This piece ships from the USA. Delivery takes 2–3 weeks. Genuine Hoka Bondi 8 men's road running shoes in Black/White — Hoka's maximum-cushion trainer. Engineered mesh upper, extended heel geometry for a smooth, balanced ride, a plush billowed foam midsole, and a Durabrasion rubber outsole. Ideal for long runs, long walks and all day on your feet. 100% genuine, bought in the USA — supplied in the original box with the purchase receipt included."
+  "details": "PRE-ORDER: This piece ships from the USA. Delivery takes 3–4 weeks. Genuine Hoka Bondi 8 men's road running shoes in Black/White — Hoka's maximum-cushion trainer. Engineered mesh upper, extended heel geometry for a smooth, balanced ride, a plush billowed foam midsole, and a Durabrasion rubber outsole. Ideal for long runs, long walks and all day on your feet. 100% genuine, bought in the USA — supplied in the original box with the purchase receipt included."
 }
 );
 PRODUCTS.push(
@@ -178,7 +178,7 @@ PRODUCTS.push(
   "sizes": [
     "One Size"
   ],
-  "details": "PRE-ORDER: This piece ships from the USA. Delivery takes 2–3 weeks. Genuine Seiko 5 Sports SRPG41 men's automatic watch. Self-winding mechanical movement (Caliber 4R36, 24 jewels) with day-date display, hacking and hand-winding, and about 41 hours of power reserve. 39.4mm stainless steel case, black dial with luminous hands and markers, black nylon strap, and Hardlex crystal. Water resistant to 100 metres. 100% genuine, bought in the USA — supplied in the original box with the purchase receipt included.",
+  "details": "PRE-ORDER: This piece ships from the USA. Delivery takes 3–4 weeks. Genuine Seiko 5 Sports SRPG41 men's automatic watch. Self-winding mechanical movement (Caliber 4R36, 24 jewels) with day-date display, hacking and hand-winding, and about 41 hours of power reserve. 39.4mm stainless steel case, black dial with luminous hands and markers, black nylon strap, and Hardlex crystal. Water resistant to 100 metres. 100% genuine, bought in the USA — supplied in the original box with the purchase receipt included.",
   "material": "Stainless steel case, black nylon strap, Hardlex crystal. Automatic mechanical movement."
 }
 );
@@ -202,7 +202,7 @@ PRODUCTS.push(
   "sizes": [
     "One Size"
   ],
-  "details": "PRE-ORDER: This piece ships from the USA. Delivery takes 2–3 weeks. Genuine Apple Watch Series 11 (GPS) with a 42mm Jet Black aluminium case and black Sport Band. Always-on Retina display, heart-rate, ECG and sleep tracking, fitness and workout tracking, and watchOS. Water resistant to 50 metres. Pairs with iPhone. 100% genuine, bought in the USA — supplied in the original box with the purchase receipt included.",
+  "details": "PRE-ORDER: This piece ships from the USA. Delivery takes 3–4 weeks. Genuine Apple Watch Series 11 (GPS) with a 42mm Jet Black aluminium case and black Sport Band. Always-on Retina display, heart-rate, ECG and sleep tracking, fitness and workout tracking, and watchOS. Water resistant to 50 metres. Pairs with iPhone. 100% genuine, bought in the USA — supplied in the original box with the purchase receipt included.",
   "material": "Jet Black aluminium case, Ion-X glass, fluoroelastomer Sport Band."
 }
 );
@@ -229,7 +229,7 @@ PRODUCTS.push(
     "45",
     "46"
   ],
-  "details": "PRE-ORDER: This piece ships from the USA. Delivery takes 2–3 weeks. Genuine Hoka Clifton 9 GTX men's running shoes in Black/Black — the all-weather Clifton. GORE-TEX invisible fit waterproof upper, creel jacquard knit, 360-degree reflectivity, plush compression-moulded EVA foam midsole, Durabrasion rubber outsole with weather-ready traction pods, and a 5mm heel-to-toe drop. 100% genuine, bought in the USA — supplied in the original box with the purchase receipt included."
+  "details": "PRE-ORDER: This piece ships from the USA. Delivery takes 3–4 weeks. Genuine Hoka Clifton 9 GTX men's running shoes in Black/Black — the all-weather Clifton. GORE-TEX invisible fit waterproof upper, creel jacquard knit, 360-degree reflectivity, plush compression-moulded EVA foam midsole, Durabrasion rubber outsole with weather-ready traction pods, and a 5mm heel-to-toe drop. 100% genuine, bought in the USA — supplied in the original box with the purchase receipt included."
 }
 );
 PRODUCTS.push(
@@ -255,7 +255,7 @@ PRODUCTS.push(
     "45",
     "46"
   ],
-  "details": "PRE-ORDER: This piece ships from the USA. Delivery takes 2–3 weeks. Genuine Hoka Bondi 9 men's running shoes in Black/Black. Jacquard knit engineered mesh upper with zonal breathability, a new premium foam midsole for a soft, resilient ride, and a Durabrasion rubber outsole. Hoka's most cushioned road shoe — built for long runs and all-day comfort. 100% genuine, bought in the USA — supplied in the original box with the purchase receipt included."
+  "details": "PRE-ORDER: This piece ships from the USA. Delivery takes 3–4 weeks. Genuine Hoka Bondi 9 men's running shoes in Black/Black. Jacquard knit engineered mesh upper with zonal breathability, a new premium foam midsole for a soft, resilient ride, and a Durabrasion rubber outsole. Hoka's most cushioned road shoe — built for long runs and all-day comfort. 100% genuine, bought in the USA — supplied in the original box with the purchase receipt included."
 }
 );
 PRODUCTS.push(
@@ -279,7 +279,7 @@ PRODUCTS.push(
   "sizes": [
     "One Size"
   ],
-  "details": "PRE-ORDER: This piece ships from the USA. Delivery takes 2–3 weeks. Genuine Casio G-Shock GA-B2100-1A men's watch in black. Tough Solar charging and Bluetooth smartphone link in the slim carbon core guard case, with 200-metre water resistance, world time, stopwatch, timer and daily alarms. Shock resistant. 100% genuine, bought in the USA — supplied in the original box with the purchase receipt included.",
+  "details": "PRE-ORDER: This piece ships from the USA. Delivery takes 3–4 weeks. Genuine Casio G-Shock GA-B2100-1A men's watch in black. Tough Solar charging and Bluetooth smartphone link in the slim carbon core guard case, with 200-metre water resistance, world time, stopwatch, timer and daily alarms. Shock resistant. 100% genuine, bought in the USA — supplied in the original box with the purchase receipt included.",
   "material": "Carbon and resin case, resin band, mineral glass. Tough Solar quartz movement."
 }
 );
@@ -304,7 +304,7 @@ PRODUCTS.push(
   "sizes": [
     "One Size"
   ],
-  "details": "PRE-ORDER: This piece ships from the USA. Delivery takes 2–3 weeks. Genuine Casio G-Shock GA-2100-4A men's watch in red. Slim carbon core guard case with 200-metre water resistance, world time, stopwatch, countdown timer, 5 daily alarms and a double LED light. Shock resistant. 100% genuine, bought in the USA — supplied in the original box with the purchase receipt included.",
+  "details": "PRE-ORDER: This piece ships from the USA. Delivery takes 3–4 weeks. Genuine Casio G-Shock GA-2100-4A men's watch in red. Slim carbon core guard case with 200-metre water resistance, world time, stopwatch, countdown timer, 5 daily alarms and a double LED light. Shock resistant. 100% genuine, bought in the USA — supplied in the original box with the purchase receipt included.",
   "material": "Carbon and resin case, resin band, mineral glass. Quartz movement."
 }
 );
