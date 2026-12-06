@@ -128,7 +128,7 @@ PRODUCTS.push(
     "XL",
     "XXL"
   ],
-  "details": "PRE-ORDER: This piece ships from the USA. Delivery takes 2–3 weeks. Dark brown faux sherpa zip jacket in 100% polyester. Funnel stand-up collar, full front zip, long sleeves and side hand pockets. Thick, soft sherpa all over with a relaxed boxy fit — a warm layer over a tee and jeans.",
+  "details": "PRE-ORDER: This piece ships from the USA. Delivery takes 3–4 weeks. Dark brown faux sherpa zip jacket in 100% polyester. Funnel stand-up collar, full front zip, long sleeves and side hand pockets. Thick, soft sherpa all over with a relaxed boxy fit — a warm layer over a tee and jeans.",
   "material": "100% Polyester. Machine wash cold, wash with similar colours. Do not bleach."
 },
 {
@@ -151,7 +151,7 @@ PRODUCTS.push(
     "XL",
     "XXL"
   ],
-  "details": "PRE-ORDER: This piece ships from the USA. Delivery takes 2–3 weeks. Black puffer jacket in 100% polyester shell, lining and padding. High stand-up collar, full front zip, long sleeves and side hand pockets. Wide horizontal quilting with a relaxed chill fit that layers easily over a tee — a warm winter staple.",
+  "details": "PRE-ORDER: This piece ships from the USA. Delivery takes 3–4 weeks. Black puffer jacket in 100% polyester shell, lining and padding. High stand-up collar, full front zip, long sleeves and side hand pockets. Wide horizontal quilting with a relaxed chill fit that layers easily over a tee — a warm winter staple.",
   "material": "100% Polyester. Machine wash cold, wash with similar colours. Do not bleach."
 },
 // Fashion Nova "Day To Day Distressed Slim Jeans" - Dark Wash (daily auto-pick
@@ -186,7 +186,7 @@ PRODUCTS.push(
     "40",
     "42"
   ],
-  "details": "PRE-ORDER: This piece ships from the USA. Delivery takes 2–3 weeks. Dark wash distressed slim jeans in 62% cotton, 33% polyester, 3% rayon and 2% elastane. Stretch fabric, slim fit, 5-pocket detail, zip fly and button closure. Faded wash with distressed rips at the knees — each pair is unique from the wash and distressing process. A sharp everyday jean that pairs with a tee and trainers.",
+  "details": "PRE-ORDER: This piece ships from the USA. Delivery takes 3–4 weeks. Dark wash distressed slim jeans in 62% cotton, 33% polyester, 3% rayon and 2% elastane. Stretch fabric, slim fit, 5-pocket detail, zip fly and button closure. Faded wash with distressed rips at the knees — each pair is unique from the wash and distressing process. A sharp everyday jean that pairs with a tee and trainers.",
   "material": "62% Cotton, 33% Polyester, 3% Rayon, 2% Elastane. Machine wash cold, wash with similar colours. Do not bleach."
 }
 );
