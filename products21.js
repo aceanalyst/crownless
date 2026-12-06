@@ -29,7 +29,7 @@ PRODUCTS.push(
     "XL",
     "XXL"
   ],
-  "details": "PRE-ORDER: This piece ships from the USA. Delivery takes 2–3 weeks. Sand denim button-up shirt in 100% cotton. Fold-down camp collar, snap-button front and two chest patch pockets, with wide short sleeves and a boxy, relaxed fit. Plain back with a straight hem \u2014 wear it open over a tee or buttoned up.",
+  "details": "PRE-ORDER: This piece ships from the USA. Delivery takes 3–4 weeks. Sand denim button-up shirt in 100% cotton. Fold-down camp collar, snap-button front and two chest patch pockets, with wide short sleeves and a boxy, relaxed fit. Plain back with a straight hem \u2014 wear it open over a tee or buttoned up.",
   "material": "100% cotton denim. Machine wash cold, wash with similar colours. Do not bleach."
 }
 );
@@ -67,7 +67,7 @@ PRODUCTS.push(
     "40",
     "42"
   ],
-  "details": "PRE-ORDER: This piece ships from the USA. Delivery takes 2–3 weeks. Black slim cargo pants in 98% cotton with a touch of stretch. Button closure with zip fly, five pockets including big flap cargo pockets on both thighs, and a slim tapered leg with a 34 inch inseam. Clean streetwear look - pairs with a tee and trainers.",
+  "details": "PRE-ORDER: This piece ships from the USA. Delivery takes 3–4 weeks. Black slim cargo pants in 98% cotton with a touch of stretch. Button closure with zip fly, five pockets including big flap cargo pockets on both thighs, and a slim tapered leg with a 34 inch inseam. Clean streetwear look - pairs with a tee and trainers.",
   "material": "98% cotton, 2% spandex. Machine wash cold, wash with similar colours. Do not bleach."
 }
 );
@@ -102,7 +102,7 @@ PRODUCTS.push(
     "XL",
     "XXL"
   ],
-  "details": "PRE-ORDER: This piece ships from the USA. Delivery takes 2–3 weeks. Black washed denim jacket in 100% cotton. Classic trucker style with a fold-down collar, front button closure, two buttoned flap chest pockets and side hand pockets, single-button cuffs and a back shoulder yoke. Clean streetwear layer - wear open over a tee.",
+  "details": "PRE-ORDER: This piece ships from the USA. Delivery takes 3–4 weeks. Black washed denim jacket in 100% cotton. Classic trucker style with a fold-down collar, front button closure, two buttoned flap chest pockets and side hand pockets, single-button cuffs and a back shoulder yoke. Clean streetwear layer - wear open over a tee.",
   "material": "100% Cotton. Machine wash cold, wash with similar colours. Do not bleach."
 }
 );
