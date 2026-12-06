@@ -260,7 +260,7 @@ PRODUCTS.push(
     "XL",
     "XXL"
   ],
-  "details": "PRE-ORDER: This piece ships from the USA. Delivery takes 2–3 weeks. Hunter green plaid shacket in 95% polyester and 5% wool. Fold-down collar, front button closure, long sleeves and two buttoned flap chest pockets. Relaxed, oversized fit — wear it open over a tee. Plaid placement varies from piece to piece.",
+  "details": "PRE-ORDER: This piece ships from the USA. Delivery takes 3–4 weeks. Hunter green plaid shacket in 95% polyester and 5% wool. Fold-down collar, front button closure, long sleeves and two buttoned flap chest pockets. Relaxed, oversized fit — wear it open over a tee. Plaid placement varies from piece to piece.",
   "material": "95% Polyester, 5% Wool. Machine wash cold, wash with similar colours. Do not bleach."
 }
 );
