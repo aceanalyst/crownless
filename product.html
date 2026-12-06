@@ -34,7 +34,9 @@
 .colour-swatch.selected { color: transparent !important; border-color: #111 !important; box-shadow: 0 0 0 2px #fff, 0 0 0 4px #111 !important; }
 #addBtn { background: #111 !important; color: #fff !important; }
 .gtrack img { cursor: zoom-in; }
-@media (max-width: 899px) { .product-photo .gallery .gtrack.single img { flex: 0 0 100% !important; width: 100% !important; height: auto !important; aspect-ratio: 5 / 5.4; } }
+@media (max-width: 899px) { .product-photo .gallery .gtrack.single img { flex: 0 0 100% !important; width: 100% !important; height: auto !important; } }
+/* Single-photo products: show the WHOLE photo, never cropped/zoomed (owner, 2026-12-05) */
+.product-photo .gallery .gtrack.single img { object-fit: contain !important; aspect-ratio: auto !important; height: auto !important; }
 .g-counter { position: absolute; right: 10px; bottom: 10px; background: rgba(0,0,0,.55); color: #fff; font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 999px; z-index: 3; }
 @media (max-width: 899px) { .g-arrow { display: none; } }
 .lightbox { position: fixed; inset: 0; background: #000; z-index: 300; }
@@ -151,7 +153,18 @@
 
   function initProduct(fullPhotos) {
     document.title = product.name + " — CROWNLESS";
-    var selectedSize = null;
+    // Pre-order products ship from the USA in 3–4 weeks: neither the top
+    // delivery bar nor the Delivery & Returns section may promise the
+    // standard 2–5 working days on those pages (owner, 2026-12-05).
+    var isPreOrder = product.badge && product.badge.toLowerCase() === "pre-order";
+    if (isPreOrder) {
+      var dl = document.querySelector(".delivery-line");
+      if (dl) { dl.textContent = "🚚 Pre-order — ships from the USA, delivery in 3–4 weeks"; }
+    }
+    var deliveryBody = isPreOrder
+      ? "This is a pre-order item: it ships from the USA and delivery takes 3–4 weeks; the delivery fee is calculated at checkout. Wrong size? Chat with us within 7 days of delivery for an exchange."
+      : "Delivery across Nigeria in 2-5 working days; the delivery fee is calculated at checkout. Wrong size? Chat with us within 7 days of delivery for an exchange.";
+    var selectedSize = (product.sizes && product.sizes.length === 1) ? product.sizes[0] : null;
     var selectedColour = (product.colours && product.colours.length === 1) ? product.colours[0] : null;
 
     var offPct = product.oldPrice ? Math.round((1 - product.price / product.oldPrice) * 100) : 0;
@@ -295,6 +308,18 @@
         "</div>"
       : "";
 
+    // Single-size products (e.g. watches, sizes ["One Size"]) get no size
+    // selector at all (owner rule, 2026-12-05): no Size label, no button,
+    // no size-guide link. The lone size is auto-selected above so the cart
+    // and the order message still record it. Multi-size products keep the
+    // full row + guide, unchanged.
+    var sizeGuideHTML = (product.gender === "women" ? '<table><tr><th>UK Size</th><th>Bust</th><th>Waist</th><th>Hips</th></tr><tr><td>6</td><td>32 in</td><td>25 in</td><td>35 in</td></tr><tr><td>8</td><td>34 in</td><td>27 in</td><td>37 in</td></tr><tr><td>10</td><td>36 in</td><td>29 in</td><td>39 in</td></tr><tr><td>12</td><td>38 in</td><td>31 in</td><td>43 in</td></tr><tr><td>14</td><td>40 in</td><td>33 in</td><td>43 in</td></tr><tr><td>16</td><td>42 in</td><td>35 in</td><td>43 in</td></tr><tr><td>18</td><td>44 in</td><td>37 in</td><td>47 in</td></tr><tr><td>20</td><td>46 in</td><td>39 in</td><td>49 in</td></tr></table><p>Measurements in inches. UK dress sizes.</p>' : '<table><tr><th>Size</th><th>Chest</th><th>Length</th></tr><tr><td>M</td><td>38-40 in</td><td>27 in</td></tr><tr><td>L</td><td>40-42 in</td><td>28 in</td></tr><tr><td>XL</td><td>42-44 in</td><td>29 in</td></tr><tr><td>XXL</td><td>44-46 in</td><td>30 in</td></tr></table><p>Measurements in inches. Between sizes? Size up for a relaxed fit.</p>');
+    var sizeHTML = (product.sizes && product.sizes.length > 1)
+      ? '<div class="label-row"><span class="field-label">Size</span><button class="sg-link" id="sgToggle" type="button">View Size Guide</button></div><div class="option-row" id="sizeRow">' +
+          product.sizes.map(function (s) { return '<button class="option-btn" data-size="' + s + '">' + s + "</button>"; }).join("") +
+        '</div><div class="size-guide" id="sizeGuide" hidden>' + sizeGuideHTML + "</div>"
+      : "";
+
     root.innerHTML =
       '<div class="product-layout">' +
         '<div class="product-photo"><div class="gallery-wrap"><div class="gallery" id="gallery"><div class="gtrack" id="gtrack">' + slides + "</div></div>" + badge + offPill +
@@ -305,15 +330,12 @@
           '<div class="name-row"><h1>' + product.name + '</h1><button class="wish-btn" id="wishBtn" type="button" aria-label="Save to favorites">♡</button></div>' +
           '<div class="price' + (product.oldPrice ? " sale" : "") + '">' + formatPrice(product.price) + old + offTag + "</div>" +
           colourHTML +
-          '<div class="label-row"><span class="field-label">Size</span><button class="sg-link" id="sgToggle" type="button">View Size Guide</button></div><div class="option-row" id="sizeRow">' +
-            product.sizes.map(function (s) { return '<button class="option-btn" data-size="' + s + '">' + s + "</button>"; }).join("") +
-          "</div>" +
-          '<div class="size-guide" id="sizeGuide" hidden>' + (product.gender === "women" ? '<table><tr><th>UK Size</th><th>Bust</th><th>Waist</th><th>Hips</th></tr><tr><td>6</td><td>32 in</td><td>25 in</td><td>35 in</td></tr><tr><td>8</td><td>34 in</td><td>27 in</td><td>37 in</td></tr><tr><td>10</td><td>36 in</td><td>29 in</td><td>39 in</td></tr><tr><td>12</td><td>38 in</td><td>31 in</td><td>41 in</td></tr><tr><td>14</td><td>40 in</td><td>33 in</td><td>43 in</td></tr><tr><td>16</td><td>42 in</td><td>35 in</td><td>45 in</td></tr><tr><td>18</td><td>44 in</td><td>37 in</td><td>47 in</td></tr><tr><td>20</td><td>46 in</td><td>39 in</td><td>49 in</td></tr></table><p>Measurements in inches. UK dress sizes.</p>' : '<table><tr><th>Size</th><th>Chest</th><th>Length</th></tr><tr><td>M</td><td>38-40 in</td><td>27 in</td></tr><tr><td>L</td><td>40-42 in</td><td>28 in</td></tr><tr><td>XL</td><td>42-44 in</td><td>29 in</td></tr><tr><td>XXL</td><td>44-46 in</td><td>30 in</td></tr></table><p>Measurements in inches. Between sizes? Size up for a relaxed fit.</p>') + '</div>' +
+          sizeHTML +
           '<div style="margin-top:20px;"><button class="btn btn-block" id="addBtn" type="button">Add to Bag</button></div>' +
           '<div class="toast" id="toast">Added to cart ✔ &nbsp;<a href="cart.html" style="text-decoration:underline; font-weight:800;">View cart &amp; checkout</a></div>' +
           '<div class="accordion open"><button class="acc-head" type="button">Product Details <span class="chev">▾</span></button><div class="acc-body">' + (product.details || "") + "</div></div>" +
           '<div class="accordion"><button class="acc-head" type="button">Material &amp; Care <span class="chev">▾</span></button><div class="acc-body">' + (product.material || "") + "</div></div>" +
-          '<div class="accordion"><button class="acc-head" type="button">Delivery &amp; Returns <span class="chev">▾</span></button><div class="acc-body">Delivery across Nigeria in 2-5 working days; the delivery fee is calculated at checkout. Wrong size? Chat with us within 7 days of delivery for an exchange.</div></div>' +
+          '<div class="accordion"><button class="acc-head" type="button">Delivery &amp; Returns <span class="chev">▾</span></button><div class="acc-body">' + deliveryBody + '</div></div>' +
         "</div>" +
       "</div>" +
       '<div class="rel-section"><div class="style-head"><h2 class="section-title">Style It With</h2>' + (styleMore.length ? '<button class="style-more-link" id="styleMoreBtn" type="button">View more →</button>' : "") + '</div><div class="hscroll style-row">' + styleWith.map(styleCard).join("") + "</div>" +
@@ -394,6 +416,8 @@
       document.getElementById("gCounter").style.display = single ? "none" : "";
       document.getElementById("gPrev").style.display = single ? "none" : "";
       document.getElementById("gNext").style.display = single ? "none" : "";
+      document.getElementById("lbPrev").style.display = single ? "none" : "";
+      document.getElementById("lbNext").style.display = single ? "none" : "";
     }
     layoutGallery();
     document.getElementById("gPrev").addEventListener("click", goPrev);
@@ -482,10 +506,13 @@
       setPos(0, false);
     }
 
-    document.getElementById("sgToggle").addEventListener("click", function () {
-      var g = document.getElementById("sizeGuide");
-      g.hidden = !g.hidden;
-    });
+    var sgToggle = document.getElementById("sgToggle");
+    if (sgToggle) {
+      sgToggle.addEventListener("click", function () {
+        var g = document.getElementById("sizeGuide");
+        g.hidden = !g.hidden;
+      });
+    }
 
     function wireOptions(rowId, attr, set) {
       document.querySelectorAll("#" + rowId + " .option-btn").forEach(function (btn) {
