@@ -27,7 +27,7 @@
   <form class="form-card" id="loginForm">
     <h1>Login</h1>
 
-    <div class="notice">Accounts are coming soon — login activates when Supabase is connected. You can still shop and check out as a guest.</div>
+    <div class="notice">We're still setting up accounts. In the meantime, you can shop and check out as a guest — no account needed.</div>
 
     <label class="f-label" for="email">Email</label>
     <input class="f-input" id="email" type="email" required autocomplete="email">
@@ -39,7 +39,7 @@
       <button class="btn btn-block" type="submit">Login</button>
     </div>
 
-    <div class="form-msg" id="formMsg">Accounts are not active yet — login switches on when Supabase is connected. No account was signed in.</div>
+    <div class="form-msg" id="formMsg">Accounts are not active yet — we're still setting them up. No account was signed in.</div>
 
     <p class="form-alt">New to CROWNLESS? <a href="signup.html">Create an account</a></p>
   </form>
@@ -75,7 +75,7 @@
 <script src="app.js"></script>
 <script>
   // Front-end only for now — no fake backend. Accounts activate
-  // when Supabase Auth is connected.
+  // when account sign-in is connected.
   document.getElementById("loginForm").addEventListener("submit", function (e) {
     e.preventDefault();
     document.getElementById("formMsg").classList.add("show");
