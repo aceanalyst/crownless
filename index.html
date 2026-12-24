@@ -217,6 +217,7 @@
     <div>
       <strong>Shop</strong>
       <a href="#shop" data-filter-link="men">Men</a>
+      <a href="#shop" data-filter-link="watches">Watches</a>
       <a href="#shop" data-filter-link="women">Women</a>
       <a href="shoes.html">Shoes</a>
       <a href="#sale">Sale</a>
@@ -336,6 +337,13 @@
   setInterval(tickCountdown, 1000);
 
   applyShop();
+
+  // Footer "Watches" links on other pages land here as index.html#watches
+  // (owner request, 2026-12-24): show only watches in the shop grid.
+  if (window.location.hash === "#watches") {
+    setFilter("watches");
+    document.getElementById("shop").scrollIntoView({ block: "start" });
+  }
 </script>
 <script>
   // Homepage drop sections (2026-11-20): fill tile/banner photos from the
