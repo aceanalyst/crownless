@@ -6,16 +6,20 @@
 <title>CROWNLESS — Bold Fashion for Men & Women | Nigeria</title>
 <link rel="stylesheet" href="styles.css?v=24">
 <script>
-// Hero picture changes on every refresh (owner request, 2026-12-24): one
-// picture per load, advancing through the 5-picture sequence each visit.
-// Picture 1 is inline below; pictures 2-5 live in hero-slides.js.
+// Hero picture is picked at random on every load (owner request,
+// 2026-12-24): one picture per load, never the same twice in a row when
+// sessionStorage is available. Picture 1 is inline below; pictures 2-5
+// live in hero-slides.js.
 (function () {
-  var idx = 0;
+  var last = null;
   try {
-    var stored = parseInt(localStorage.getItem('crownlessHeroIdx'), 10);
-    if (!isNaN(stored)) idx = ((stored % 5) + 5) % 5;
-    localStorage.setItem('crownlessHeroIdx', String((idx + 1) % 5));
+    var stored = parseInt(sessionStorage.getItem('crownlessHeroLast'), 10);
+    if (!isNaN(stored) && stored >= 0 && stored < 5) last = stored;
+    localStorage.removeItem('crownlessHeroIdx'); // old counter, no longer used
   } catch (e) {}
+  var idx;
+  do { idx = Math.floor(Math.random() * 5); } while (idx === last);
+  try { sessionStorage.setItem('crownlessHeroLast', String(idx)); } catch (e) {}
   if (!idx) return; // picture 1 is already inline, nothing to swap
   // Hide picture 1 until the chosen picture is in, so it never flashes.
   var st = document.createElement('style');
@@ -40,6 +44,7 @@
     requestAnimationFrame(function () { requestAnimationFrame(reveal); });
   }
   var sc = document.createElement('script');
+  sc.async = true;
   sc.src = 'hero-slides.js?v=1';
   sc.onload = function () {
     if (document.getElementById('heroImg')) swap();
@@ -47,7 +52,7 @@
   };
   sc.onerror = function () { done = true; reveal(); };
   document.head.appendChild(sc);
-  setTimeout(function () { if (!done) { done = true; reveal(); } }, 3000);
+  setTimeout(function () { if (!done) { done = true; reveal(); } }, 6000);
 })();
 </script>
 </head>
