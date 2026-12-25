@@ -8,17 +8,18 @@
 <script>
 // Hero picture is picked at random on every load (owner request,
 // 2026-12-24): one picture per load, never the same twice in a row when
-// sessionStorage is available. Picture 1 is inline below; pictures 2-5
-// live in hero-slides.js.
+// sessionStorage is available. Picture 1 is inline below; pictures 2-4
+// live in hero-slides.js. (Jalabiya couple picture removed 2026-12-24
+// at the owner's instruction — do not re-add it.)
 (function () {
   var last = null;
   try {
     var stored = parseInt(sessionStorage.getItem('crownlessHeroLast'), 10);
-    if (!isNaN(stored) && stored >= 0 && stored < 5) last = stored;
+    if (!isNaN(stored) && stored >= 0 && stored < 4) last = stored;
     localStorage.removeItem('crownlessHeroIdx'); // old counter, no longer used
   } catch (e) {}
   var idx;
-  do { idx = Math.floor(Math.random() * 5); } while (idx === last);
+  do { idx = Math.floor(Math.random() * 4); } while (idx === last);
   try { sessionStorage.setItem('crownlessHeroLast', String(idx)); } catch (e) {}
   if (!idx) return; // picture 1 is already inline, nothing to swap
   // Hide picture 1 until the chosen picture is in, so it never flashes.
@@ -45,7 +46,7 @@
   }
   var sc = document.createElement('script');
   sc.async = true;
-  sc.src = 'hero-slides.js?v=1';
+  sc.src = 'hero-slides.js?v=2';
   sc.onload = function () {
     if (document.getElementById('heroImg')) swap();
     else document.addEventListener('DOMContentLoaded', swap);
@@ -220,7 +221,7 @@
 </div>
 
 <a class="drop-banner" href="product.html?id=m38">
-  <img data-banner-img="m38" alt="His and Hers Jalabiya">
+  <img data-banner-img="m39" alt="His and Hers Jalabiya">
   <span class="ov"><span class="small">(Just Dropped)</span><span class="big">His &amp; Hers Jalabiya</span><span class="go">SHOP THE COLLECTION &gt;</span></span>
 </a>
 
@@ -445,22 +446,23 @@
         img.src = TILE_PHOTOS[key]; // static fallback, as before
       }
     });
-    // Banner: random His & Hers Jalabiya couple shot per load. Picture 1
-    // is the m38 catalogue image; alternates live in banner-slides.js and
-    // load only when one is picked. The banner box has a fixed height, so
-    // waiting briefly for the alternates file causes no layout shift.
+    // Banner: random jalabiya garment shot per load from banner-slides.js
+    // (m80, m39 flat, m78, m79). The couple-face pictures were removed
+    // 2026-12-24 at the owner's instruction — do not re-add them.
+    // Fallback is the m39 flat catalogue image (data-banner-img). The
+    // banner box has a fixed height, so waiting briefly for the slides
+    // file causes no layout shift.
     var banner = document.querySelector("[data-banner-img]");
     if (banner) {
       var bp = findProduct(banner.getAttribute("data-banner-img"));
       var lastBanner = null;
       try {
         var storedBanner = parseInt(sessionStorage.getItem("crownlessBannerLast"), 10);
-        if (!isNaN(storedBanner) && storedBanner >= 0 && storedBanner < 5) lastBanner = storedBanner;
+        if (!isNaN(storedBanner) && storedBanner >= 0 && storedBanner < 4) lastBanner = storedBanner;
       } catch (e) {}
       var bannerIdx;
-      do { bannerIdx = Math.floor(Math.random() * 5); } while (bannerIdx === lastBanner);
+      do { bannerIdx = Math.floor(Math.random() * 4); } while (bannerIdx === lastBanner);
       try { sessionStorage.setItem("crownlessBannerLast", String(bannerIdx)); } catch (e) {}
-      banner.style.objectPosition = "center 18%";
       var bannerDone = false;
       function showBanner(src, alt) {
         if (bannerDone) return;
@@ -468,25 +470,21 @@
         if (alt) banner.alt = alt;
         if (src) banner.src = src;
       }
-      if (!bannerIdx || !bp) {
-        if (bp) showBanner(bp.image);
-      } else {
-        var sc = document.createElement("script");
-        sc.async = true;
-        sc.src = "banner-slides.js?v=1";
-        sc.onload = function () {
-          var slide = window.BANNER_SLIDES && window.BANNER_SLIDES[bannerIdx - 1];
-          if (slide) {
-            banner.style.objectPosition = slide.pos;
-            showBanner(slide.src, slide.alt);
-          } else {
-            showBanner(bp.image);
-          }
-        };
-        sc.onerror = function () { showBanner(bp.image); };
-        document.head.appendChild(sc);
-        setTimeout(function () { showBanner(bp.image); }, 2500);
-      }
+      var sc = document.createElement("script");
+      sc.async = true;
+      sc.src = "banner-slides.js?v=2";
+      sc.onload = function () {
+        var slide = window.BANNER_SLIDES && window.BANNER_SLIDES[bannerIdx];
+        if (slide) {
+          banner.style.objectPosition = slide.pos;
+          showBanner(slide.src, slide.alt);
+        } else if (bp) {
+          showBanner(bp.image);
+        }
+      };
+      sc.onerror = function () { if (bp) showBanner(bp.image); };
+      document.head.appendChild(sc);
+      setTimeout(function () { if (bp) showBanner(bp.image); }, 2500);
     }
     document.querySelectorAll("[data-tile-q]").forEach(function (el) {
       el.addEventListener("click", function () { setQuery(el.getAttribute("data-tile-q")); });
