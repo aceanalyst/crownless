@@ -400,6 +400,9 @@
 <script>
   // Homepage drop sections (2026-11-20): fill tile/banner photos from the
   // catalogue and make the tiles filter the shop grid via the search query.
+  // Pictures change on every refresh (owner request, 2026-12-24), same as
+  // the hero: random pick per load, no timer, never the same twice in a
+  // row when sessionStorage is available.
   (function () {
     function setQuery(q) {
       var input = document.getElementById("searchInput");
@@ -408,14 +411,82 @@
       applyShop();
       document.getElementById("shop").scrollIntoView({ behavior: "smooth", block: "start" });
     }
+    function pickRandom(pool, storageKey, used) {
+      var last = null;
+      try { last = sessionStorage.getItem(storageKey); } catch (e) {}
+      var options = pool.filter(function (p) {
+        return p.id !== last && !(used && used[p.id]);
+      });
+      if (!options.length) options = pool;
+      var chosen = options[Math.floor(Math.random() * options.length)];
+      try { sessionStorage.setItem(storageKey, chosen.id); } catch (e) {}
+      if (used) used[chosen.id] = true;
+      return chosen;
+    }
+    // Each tile draws from its own category in the already-loaded
+    // catalogue; flat shots preferred where the category has enough.
+    var TILE_POOLS = {
+      collar: function (p) { return p.category === "Polos"; },
+      graphic: function (p) { return p.category === "Tees" && /graphic/i.test(p.name); },
+      jeans: function (p) { return p.category === "Jeans"; },
+      jalabiya: function (p) {
+        return p.category === "Traditional" && /jalabiya/i.test(p.name) && p.id !== "m38";
+      }
+    };
+    var usedTiles = {};
     document.querySelectorAll("[data-tile-photo]").forEach(function (img) {
-      var src = TILE_PHOTOS[img.getAttribute("data-tile-photo")];
-      if (src) img.src = src;
+      var key = img.getAttribute("data-tile-photo");
+      var pool = TILE_POOLS[key] ? PRODUCTS.filter(TILE_POOLS[key]) : [];
+      var flats = pool.filter(function (p) { return p.flatLead; });
+      if (flats.length >= 3) pool = flats;
+      if (pool.length) {
+        img.src = pickRandom(pool, "crownlessTile_" + key, usedTiles).image;
+      } else if (typeof TILE_PHOTOS !== "undefined" && TILE_PHOTOS[key]) {
+        img.src = TILE_PHOTOS[key]; // static fallback, as before
+      }
     });
+    // Banner: random His & Hers Jalabiya couple shot per load. Picture 1
+    // is the m38 catalogue image; alternates live in banner-slides.js and
+    // load only when one is picked. The banner box has a fixed height, so
+    // waiting briefly for the alternates file causes no layout shift.
     var banner = document.querySelector("[data-banner-img]");
     if (banner) {
       var bp = findProduct(banner.getAttribute("data-banner-img"));
-      if (bp) banner.src = bp.image;
+      var lastBanner = null;
+      try {
+        var storedBanner = parseInt(sessionStorage.getItem("crownlessBannerLast"), 10);
+        if (!isNaN(storedBanner) && storedBanner >= 0 && storedBanner < 5) lastBanner = storedBanner;
+      } catch (e) {}
+      var bannerIdx;
+      do { bannerIdx = Math.floor(Math.random() * 5); } while (bannerIdx === lastBanner);
+      try { sessionStorage.setItem("crownlessBannerLast", String(bannerIdx)); } catch (e) {}
+      banner.style.objectPosition = "center 18%";
+      var bannerDone = false;
+      function showBanner(src, alt) {
+        if (bannerDone) return;
+        bannerDone = true;
+        if (alt) banner.alt = alt;
+        if (src) banner.src = src;
+      }
+      if (!bannerIdx || !bp) {
+        if (bp) showBanner(bp.image);
+      } else {
+        var sc = document.createElement("script");
+        sc.async = true;
+        sc.src = "banner-slides.js?v=1";
+        sc.onload = function () {
+          var slide = window.BANNER_SLIDES && window.BANNER_SLIDES[bannerIdx - 1];
+          if (slide) {
+            banner.style.objectPosition = slide.pos;
+            showBanner(slide.src, slide.alt);
+          } else {
+            showBanner(bp.image);
+          }
+        };
+        sc.onerror = function () { showBanner(bp.image); };
+        document.head.appendChild(sc);
+        setTimeout(function () { showBanner(bp.image); }, 2500);
+      }
     }
     document.querySelectorAll("[data-tile-q]").forEach(function (el) {
       el.addEventListener("click", function () { setQuery(el.getAttribute("data-tile-q")); });
