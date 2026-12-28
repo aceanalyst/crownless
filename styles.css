@@ -400,13 +400,13 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .off-tag { color: #d6001c; font-size: 13px; font-weight: 700; }
 .sel-name { font-weight: 500; }
 .label-row { display: flex; align-items: baseline; justify-content: space-between; }
-#sizeRow { flex-wrap: nowrap; }
-#sizeRow .option-btn { flex: 1 1 0; }
+/* Size grid wraps onto multiple rows; buttons never shrink below label width (owner fix, 2026-12-27) */
+#sizeRow { display: flex; flex-wrap: wrap; gap: 8px; max-width: 100%; }
+#sizeRow .option-btn { flex: 0 0 auto; min-width: 54px; min-height: 44px; padding: 10px 8px; white-space: nowrap; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; text-align: center; }
 
 /* ---------- Width guard: keep the product layout inside the phone screen ---------- */
 .product-layout > * { min-width: 0; }
 .product-photo, .product-info { max-width: 100%; }
-#sizeRow .option-btn { min-width: 0; }
 #addBtn { background: #111; color: #fff; }
 
 /* ---------- Style It With row (Nova-style big pairing cards) ---------- */
