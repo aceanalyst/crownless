@@ -4,6 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Product — CROWNLESS</title>
+<meta name="description" id="metaDesc" content="Shop this product at CROWNLESS — fashion, shoes and watches in Nigeria, naira prices, delivery across Nigeria.">
+<link rel="canonical" id="canonicalLink" href="https://shopcrownless.com/product.html">
+<meta property="og:type" content="product">
+<meta property="og:site_name" content="CROWNLESS">
+<meta property="og:title" id="ogTitle" content="CROWNLESS">
+<meta property="og:description" id="ogDesc" content="Fashion, shoes and watches in Nigeria — shopcrownless.com">
+<meta property="og:url" id="ogUrl" content="https://shopcrownless.com/product.html">
+<meta property="og:image" content="https://shopcrownless.com/og-image.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="stylesheet" href="styles.css?v=25">
 <style>
 /* Buy box rebuilt in Fashion Nova's order and sizes, carried in the page itself so no stale cached stylesheet can override it */
@@ -149,7 +159,20 @@
   }
 
   function initProduct(fullPhotos) {
-    document.title = product.name + " — CROWNLESS";
+    document.title = product.name + " — ₦" + Number(product.price).toLocaleString("en-NG") + " | CROWNLESS";
+    (function () {
+      var url = "https://shopcrownless.com/product.html?id=" + encodeURIComponent(product.id);
+      var desc = product.name + " — ₦" + Number(product.price).toLocaleString("en-NG") + " at CROWNLESS. " +
+        (product.badge && product.badge.toLowerCase() === "pre-order"
+          ? "Pre-order: ships from the USA, delivery 3–4 weeks."
+          : "Delivery across Nigeria in 2–5 working days.");
+      var set = function (id, attr, val) { var el = document.getElementById(id); if (el) el.setAttribute(attr, val); };
+      set("metaDesc", "content", desc);
+      set("canonicalLink", "href", url);
+      set("ogTitle", "content", document.title);
+      set("ogDesc", "content", desc);
+      set("ogUrl", "content", url);
+    })();
     // Pre-order products ship from the USA in 3–4 weeks: neither the top
     // delivery bar nor the Delivery & Returns section may promise the
     // standard 2–5 working days on those pages (owner, 2026-12-05).
