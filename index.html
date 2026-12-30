@@ -23,7 +23,7 @@
 {"@type":"WebSite","name":"CROWNLESS","alternateName":"shopcrownless.com","url":"https://shopcrownless.com/"}
 ]}
 </script>
-<link rel="stylesheet" href="styles.css?v=24">
+<link rel="stylesheet" href="styles.css?v=26">
 <script>
 // Hero picture is picked at random on every load (owner request,
 // 2026-12-24): one picture per load, never the same twice in a row when
@@ -410,12 +410,22 @@
 
   applyShop();
 
-  // Footer "Watches" links on other pages land here as index.html#watches
-  // (owner request, 2026-12-24): show only watches in the shop grid.
-  if (window.location.hash === "#watches") {
-    setFilter("watches");
-    document.getElementById("shop").scrollIntoView({ block: "start" });
-  }
+  // Menu-line/footer links on other pages land here as index.html#men,
+  // #women, #watches or #kids (owner request, 2026-12-29): apply that
+  // filter and scroll to the shop grid. Kids opens the Coming Soon panel.
+  (function () {
+    var h = window.location.hash;
+    if (h === "#men" || h === "#women" || h === "#watches") {
+      setFilter(h.slice(1));
+      document.getElementById("shop").scrollIntoView({ block: "start" });
+    } else if (h === "#kids") {
+      // The Kids handler is registered by a later script; wait for it.
+      document.addEventListener("DOMContentLoaded", function () {
+        var kidsTab = document.querySelector('[data-soon="Kids"]');
+        if (kidsTab) kidsTab.click();
+      });
+    }
+  })();
 </script>
 <script>
   // Homepage drop sections (2026-11-20): fill tile/banner photos from the

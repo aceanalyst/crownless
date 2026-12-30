@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://shopcrownless.com/og-image.svg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="stylesheet" href="styles.css?v=25">
+<link rel="stylesheet" href="styles.css?v=26">
 <style>
 /* Buy box rebuilt in Fashion Nova's order and sizes, carried in the page itself so no stale cached stylesheet can override it */
 .product-info h1 { font-size: 13px !important; font-weight: 500 !important; margin: 0 !important; }
@@ -79,24 +79,63 @@
 .style-more-grid[hidden] { display: none; }
 .style-more-grid .style-card { max-width: none; }
 </style>
+<style>
+/* Menu line + hamburger on every page (owner request 2026-12-29) — mirrors homepage */
+.fn-header { background:#fff; color:#111; border-bottom:1px solid #eee; }
+.fn-header .header-inner { flex-wrap:nowrap; padding:14px 16px; }
+.fn-header .logo { font-size:1.6rem; }
+.icon-btn { font-size:1.35rem; background:none; border:none; line-height:1; padding:2px; }
+.menu-panel { display:none; border-top:1px solid #eee; padding:8px 16px 14px; }
+.menu-panel.open { display:block; }
+.menu-panel a { display:block; padding:9px 0; font-weight:700; text-transform:uppercase; letter-spacing:1px; font-size:.9rem; border-bottom:1px solid #f2f2f2; }
+.menu-panel a:last-child { border-bottom:none; }
+.top-tabs { display:flex; justify-content:space-between; align-items:stretch; max-width:1100px; margin:0 auto; padding:4px 6px 0; background:#fff; border-bottom:1px solid #eee; }
+.top-tab { flex:1; font:inherit; font-weight:700; text-transform:uppercase; letter-spacing:.4px; font-size:.82rem; background:none; border:none; border-bottom:3px solid transparent; padding:6px 2px 9px; cursor:pointer; color:#111; text-decoration:none; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; gap:2px; }
+.sale-tab { color:#b02a21; }
+</style>
 </head>
 <body>
 
-<header class="site-header slim-header">
+<header class="site-header fn-header">
   <div class="header-inner">
     <a class="logo" href="index.html">CROWN<span>LESS</span></a>
-    <nav class="main-nav">
-      <a href="index.html#men">Men</a>
-      <a href="index.html#new">New Arrivals</a>
-      <a href="index.html#watches">Watches</a>
-      <a href="index.html#sale">Sale</a>
-    </nav>
     <div class="header-actions">
-      <span class="account-links"><a href="login.html">Login</a></span>
-      <a class="cart-link" href="cart.html" aria-label="Cart">🛍️<span class="cart-count">0</span></a>
+      <a class="icon-btn" href="login.html" aria-label="Account">👤</a>
+      <a class="icon-btn" href="index.html#sale" aria-label="Sale picks">❤️</a>
+      <a class="icon-btn cart-link" href="cart.html" aria-label="Cart">🛍️<span class="cart-count">0</span></a>
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu">☰</button>
     </div>
   </div>
+  <nav class="menu-panel" id="menuPanel">
+    <a href="index.html#men">Men</a>
+    <a href="index.html#women">Women</a>
+    <a href="shoes.html">Shoes</a>
+    <a href="index.html#watches">Watches</a>
+    <a href="index.html#sale">Sale</a>
+    <a href="login.html">Login</a>
+    <a href="signup.html">Sign Up</a>
+    <a href="cart.html">Cart</a>
+  </nav>
 </header>
+
+<nav class="top-tabs">
+  <a class="top-tab" href="index.html#men">Men</a>
+  <a class="top-tab" href="index.html#women">Women</a>
+  <a class="top-tab" href="index.html#watches">Watches</a>
+  <a class="top-tab" href="index.html#kids">Kids</a>
+  <a class="top-tab sale-tab" href="index.html#sale">Sale</a>
+</nav>
+<script>
+  (function () {
+    var menuPanel = document.getElementById("menuPanel");
+    document.getElementById("menuBtn").addEventListener("click", function () {
+      menuPanel.classList.toggle("open");
+    });
+    menuPanel.querySelectorAll("a").forEach(function (a) {
+      a.addEventListener("click", function () { menuPanel.classList.remove("open"); });
+    });
+  })();
+</script>
 
 <div class="top-strip"><div class="delivery-line">🚚 Delivery across Nigeria in 2-5 working days</div><div class="order-timer" id="orderTimer"></div></div>
 <main class="wrap">
