@@ -323,15 +323,37 @@
     var styleMore = stylePool.slice(4);
     similar = sameCat.concat(diffCat).filter(function (x) { return !usedIds[x.id]; }).slice(0, 8);
     similar.forEach(function (x) { usedIds[x.id] = true; });
-    var like = sameCat.concat(diffCat).filter(function (x) { return !usedIds[x.id]; }).slice(0, 4);
+    // Longer page (owner request, 2026-12-30): "You Might Also Like" grows
+    // from 4 to 12, then a new "More From CROWNLESS" grid adds 12 more.
+    // Both draw from the same shuffled pools with usedIds marking, so no
+    // product repeats anywhere on the page on a given load. If the
+    // same-group pool runs dry (small categories), fill from the rest of
+    // the catalogue, same gender first.
+    var like = sameCat.concat(diffCat).filter(function (x) { return !usedIds[x.id]; }).slice(0, 12);
+    like.forEach(function (x) { usedIds[x.id] = true; });
+    function shuffledCopy(list) {
+      var copy = list.slice();
+      for (var fi = copy.length - 1; fi > 0; fi--) {
+        var fj = Math.floor(Math.random() * (fi + 1));
+        var ftmp = copy[fi]; copy[fi] = copy[fj]; copy[fj] = ftmp;
+      }
+      return copy;
+    }
+    var restPool = shuffledCopy(PRODUCTS.filter(function (x) { return !usedIds[x.id] && x.gender === product.gender; }))
+      .concat(shuffledCopy(PRODUCTS.filter(function (x) { return !usedIds[x.id] && x.gender !== product.gender; })));
+    restPool.forEach(function (x) {
+      if (like.length < 12 && !usedIds[x.id]) { like.push(x); usedIds[x.id] = true; }
+    });
+    var moreFrom = restPool.filter(function (x) { return !usedIds[x.id]; }).slice(0, 12);
+    moreFrom.forEach(function (x) { usedIds[x.id] = true; });
 
     function miniCard(x) {
-      return '<a class="mini-card" href="product.html?id=' + x.id + '"><img src="' + x.image + '" alt="' + x.name + '">' +
+      return '<a class="mini-card" href="product.html?id=' + x.id + '"><img loading="lazy" decoding="async" src="' + x.image + '" alt="' + x.name + '">' +
         '<div class="mc-name">' + x.name + '</div><div class="mc-price">' + formatPrice(x.price) + "</div></a>";
     }
     function styleCard(x) {
       var o = x.oldPrice ? ' <span class="old-price">' + formatPrice(x.oldPrice) + "</span>" : "";
-      return '<a class="style-card" href="product.html?id=' + x.id + '"><span class="sc-img"><img src="' + x.image + '" alt="' + x.name + '"><span class="quick-bag"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#111" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 8h14l-1.2 12H6.2L5 8z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/><path d="M12 13v4M10 15h4"/></svg></span></span>' +
+      return '<a class="style-card" href="product.html?id=' + x.id + '"><span class="sc-img"><img loading="lazy" decoding="async" src="' + x.image + '" alt="' + x.name + '"><span class="quick-bag"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#111" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 8h14l-1.2 12H6.2L5 8z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/><path d="M12 13v4M10 15h4"/></svg></span></span>' +
         '<div class="sc-name">' + x.name + '</div><div class="sc-price">' + formatPrice(x.price) + o + "</div></a>";
     }
     function cardHTML(x) {
@@ -341,7 +363,7 @@
         : (x.badge && x.badge.toLowerCase() !== "new" ? '<span class="badge badge-' + x.badge.toLowerCase() + '">' + x.badge + "</span>" : "");
       var o = x.oldPrice ? ' <span class="old-price">' + formatPrice(x.oldPrice) + "</span>" : "";
       return '<article class="card">' + b +
-        '<a href="product.html?id=' + x.id + '"><img src="' + x.image + '" alt="' + x.name + '"></a>' +
+        '<a href="product.html?id=' + x.id + '"><img loading="lazy" decoding="async" src="' + x.image + '" alt="' + x.name + '"></a>' +
         '<div class="card-body"><a href="product.html?id=' + x.id + '"><h3>' + x.name + "</h3></a>" +
         '<div class="card-meta">' + x.category + "</div>" +
         '<div class="price">' + formatPrice(x.price) + o + "</div></div></article>";
@@ -389,7 +411,8 @@
       '<div class="rel-section"><div class="style-head"><h2 class="section-title">Style It With</h2>' + (styleMore.length ? '<button class="style-more-link" id="styleMoreBtn" type="button">View more →</button>' : "") + '</div><div class="hscroll style-row">' + styleWith.map(styleCard).join("") + "</div>" +
         (styleMore.length ? '<div class="style-more-grid" id="styleMoreGrid" hidden>' + styleMore.map(styleCard).join("") + "</div>" : "") + "</div>" +
       '<div class="rel-section"><h2 class="section-title">Similar Styles</h2><div class="hscroll">' + similar.map(miniCard).join("") + "</div></div>" +
-      '<div class="rel-section"><h2 class="section-title">You Might Also Like</h2><div class="grid">' + like.map(cardHTML).join("") + "</div></div>";
+      '<div class="rel-section"><h2 class="section-title">You Might Also Like</h2><div class="grid">' + like.map(cardHTML).join("") + "</div></div>" +
+      (moreFrom.length ? '<div class="rel-section"><div class="style-head"><h2 class="section-title">More From CROWNLESS</h2><a class="style-more-link" href="index.html#shop">View All \u2192</a></div><div class="grid">' + moreFrom.map(cardHTML).join("") + "</div></div>" : "");
 
     // Order-within countdown to midnight, like Nova's delivery timer
     var timerEl = document.getElementById("orderTimer");
